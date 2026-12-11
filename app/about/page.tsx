@@ -1,0 +1,16 @@
+import Link from 'next/link';
+import CTA from '@/components/CTA';
+import Reveal from '@/components/Reveal';
+import { Head, PageHero } from '@/components/ui';
+import { DIVISIONS, PILLARS } from '@/lib/data';
+export const metadata = { title: 'About Us', description: 'TECH172 is one ecosystem combining technology, digital marketing, AI, automation and creative production.' };
+export default function About() {
+  return <><PageHero kicker="About TECH172" title={<>ONE TEAM.<br /><span className="outline-text">ONE ECOSYSTEM.</span></>} text="We combine technology, digital marketing, artificial intelligence, automation and creative production so businesses can grow without managing five different vendors." />
+    <section className="wrap grid gap-12 border-t border-line py-24 lg:grid-cols-2"><Reveal><Head kicker="Our approach" title="Create. Market. Automate. Grow." /></Reveal>
+      <div className="space-y-6 text-lg text-white/60"><p>Growth breaks when the pieces don’t connect. A great video without distribution goes unseen. A busy ad campaign without follow-up wastes leads. A beautiful website without traffic sits quiet.</p><p>TECH172 is built so every piece feeds the next: creative that’s made for the channels, campaigns that feed automated lead flows, and technology that ties it together.</p></div></section>
+    <section className="wrap border-t border-line py-24"><Head kicker="What drives us" title="Four disciplines, working as one" />
+      <div className="grid gap-px bg-line md:grid-cols-4">{PILLARS.map(([t, x]) => <div key={t} className="bg-ink p-8"><h3 className="font-display text-xl font-bold text-acid">{t}</h3><p className="mt-3 text-sm text-white/55">{x}</p></div>)}</div></section>
+    <section className="wrap border-t border-line py-24"><Head kicker="Our divisions" title="Explore the ecosystem" />
+      {DIVISIONS.map(d => <Link key={d.key} href={d.href} className="group flex flex-wrap items-baseline justify-between gap-4 border-b border-line py-8"><span className="font-display text-3xl font-bold transition group-hover:text-acid md:text-5xl">TECH172 {d.sub}</span><span className="text-white/50">{d.label}</span></Link>)}</section>
+    <CTA /></>;
+}

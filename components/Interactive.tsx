@@ -1,0 +1,28 @@
+'use client';
+import { useState } from 'react';
+import { AnimatePresence, motion } from 'framer-motion';
+import { ImageIcon, Play } from 'lucide-react';
+import { DIVISIONS, WORK } from '@/lib/data';
+export function ServiceList({ items }: { items: string[] }) {
+  return <ul>{items.map((s, i) => <motion.li key={s} initial={{ opacity: 0, x: -16 }} whileInView={{ opacity: 1, x: 0 }} viewport={{ once: true }} transition={{ delay: i * .04 }}
+    className="group flex items-baseline gap-6 border-b border-line py-4 md:py-5">
+    <span className="font-display text-2xl font-bold text-white/80 transition duration-300 group-hover:translate-x-3 group-hover:text-acid md:text-5xl">{s}</span></motion.li>)}</ul>;
+}
+export function ServiceTabs() {
+  const [a, setA] = useState(0);
+  return <div><div className="mb-10 flex flex-wrap gap-2" role="tablist">{DIVISIONS.map((d, i) =>
+    <button key={d.key} role="tab" aria-selected={i === a} onClick={() => setA(i)} className={`border px-4 py-2 text-sm transition ${i === a ? 'border-acid bg-acid text-ink' : 'border-line text-white/60 hover:text-white'}`}>{d.label}</button>)}</div>
+    <AnimatePresence mode="wait"><motion.div key={a} initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0 }}><ServiceList items={DIVISIONS[a].services} /></motion.div></AnimatePresence></div>;
+}
+const spans = ['md:col-span-4', 'md:col-span-2', 'md:col-span-2', 'md:col-span-4', 'md:col-span-3', 'md:col-span-3'];
+export function WorkGrid({ filter = false }: { filter?: boolean }) {
+  const [f, setF] = useState('All'); const cats = ['All', ...DIVISIONS.map(d => d.label)];
+  const items = WORK.filter(w => f === 'All' || w.div === f);
+  return <>{filter && <div className="mb-10 flex flex-wrap gap-2">{cats.map(c => <button key={c} onClick={() => setF(c)} className={`border px-4 py-2 text-sm transition ${c === f ? 'border-acid bg-acid text-ink' : 'border-line text-white/60 hover:text-white'}`}>{c}</button>)}</div>}
+    <div className="grid gap-4 md:grid-cols-6">{items.map((w, i) => <motion.article layout key={w.t} className={`group relative h-72 overflow-hidden border border-line md:h-96 ${spans[i % 6]}`}>
+      <div className="absolute inset-0 transition duration-700 group-hover:scale-105" style={{ background: w.bg }} /><div className="grid-bg absolute inset-0 opacity-50" />
+      <div className="absolute inset-0 grid place-items-center"><span className="grid h-16 w-16 place-items-center rounded-full border border-white/20 text-white/70 transition group-hover:border-acid group-hover:text-acid">{w.video ? <Play size={22} /> : <ImageIcon size={22} />}</span></div>
+      <div className="absolute inset-x-0 bottom-0 bg-gradient-to-t from-ink to-transparent p-6"><p className="text-xs text-white/50">{w.div}</p>
+        <h3 className="font-display text-xl font-bold md:text-2xl">{w.t}</h3><p className="mt-1 text-xs text-acid opacity-0 transition group-hover:opacity-100">Case study coming soon</p></div>
+    </motion.article>)}</div></>;
+}
