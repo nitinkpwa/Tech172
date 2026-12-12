@@ -6,29 +6,38 @@ import Reveal from '@/components/Reveal';
 import { ServiceTabs, WorkGrid } from '@/components/Interactive';
 import { Head } from '@/components/ui';
 import { DIVISIONS, INDUSTRIES, PILLARS } from '@/lib/data';
-const visual: Record<string, React.ReactNode> = {
-  tech: <div className="grid-bg absolute inset-0 opacity-80" />,
-  ai: <div className="absolute inset-0 grid place-items-center">{[1, 2, 3].map(i => <span key={i} className="absolute animate-ping rounded-full border border-acid/30" style={{ width: i * 80, height: i * 80, animationDuration: `${2 + i}s` }} />)}</div>,
-  creative: <div className="absolute inset-6 border border-white/10"><span className="absolute left-3 top-3 h-2 w-2 animate-pulse rounded-full bg-white" /><span className="absolute right-3 top-2 text-[10px] text-white/40">REC 4K</span></div>,
+const worlds: Record<string, { name: string; place: string }> = {
+  tech: { name: 'Technology & Digital Marketing', place: '-left-16 -top-16 h-44 w-44' },
+  ai: { name: 'AI, Automation & Smart Systems', place: '-right-20 top-10 h-52 w-52' },
+  creative: { name: 'Visual Production, Design & Content', place: '-bottom-16 left-8 h-40 w-40' },
 };
 export default function Home() {
-  const all = DIVISIONS.flatMap(d => d.services);
   return <>
     <Hero />
-    <div className="overflow-hidden border-y border-line py-5"><div className="marquee font-display text-2xl font-bold text-white/25 md:text-4xl">{[...all, ...all].map((s, i) => <span key={i} className="px-6">{s} <span className="text-acid">/</span></span>)}</div></div>
-    <section id="ecosystem" className="wrap scroll-mt-16 py-24 md:py-32"><Head kicker="The TECH172 ecosystem" title={<>Three divisions.<br />One growth engine.</>} />
-      <div className="grid gap-4 md:grid-cols-3">{DIVISIONS.map(d => <Link key={d.key} href={d.href} className="group relative flex min-h-[26rem] flex-col justify-end overflow-hidden border border-line bg-coal/60 p-8 transition hover:border-acid">
-        {visual[d.key]}<div className="relative"><p className="text-sm text-acid">{d.label}</p>
-          <h3 className="font-display mt-3 text-3xl font-bold leading-none">TECH172{d.sub && <><br />{d.sub}</>}</h3>
-          <p className="mt-4 max-w-xs text-sm text-white/55">{d.intro}</p>
-          <span className="mt-6 inline-flex items-center gap-2 text-sm font-bold transition group-hover:text-acid">Explore division <ArrowUpRight size={16} className="transition group-hover:rotate-45" /></span></div></Link>)}</div></section>
-    <section className="wrap border-t border-line py-24 md:py-32"><Head kicker="What we do" title="Everything your growth needs, under one roof." /><ServiceTabs /></section>
-    <section className="wrap border-t border-line py-24 md:py-32"><div className="flex flex-wrap items-end justify-between gap-6"><Head kicker="Our work" title="Selected projects" /><Link href="/work/" className="btn btn-ghost mb-12">View all work</Link></div><WorkGrid /></section>
-    <section className="border-t border-line py-24 md:py-32"><div className="wrap"><Head kicker="Industries" title="Who we work with" />
-      <div className="grid border-l border-t border-line sm:grid-cols-2 lg:grid-cols-4">{INDUSTRIES.map(i => <div key={i} className="group border-b border-r border-line p-8 transition hover:bg-acid"><p className="font-display text-xl font-bold transition group-hover:text-ink md:text-2xl">{i}</p></div>)}</div></div></section>
-    <section className="relative overflow-hidden border-t border-line py-24 md:py-32"><div className="absolute -left-20 bottom-0 h-96 w-96 rounded-full bg-acid/10 blur-[120px]" />
-      <div className="wrap relative grid gap-16 lg:grid-cols-2"><Reveal><p className="mb-4 text-sm text-acid">Why TECH172</p><h2 className="font-display text-4xl font-bold leading-[.95] md:text-6xl">MORE THAN AN AGENCY. <span className="outline-text">A COMPLETE GROWTH ECOSYSTEM.</span></h2>
-        <p className="mt-8 max-w-lg text-lg text-white/60">Most businesses juggle a web developer, an ad agency, a video team and a CRM vendor who never talk to each other. We bring them into one team: the reel we shoot runs in the campaign we manage, every lead lands in an automated WhatsApp flow, and the website converts the click.</p></Reveal>
-        <div className="grid gap-px self-end bg-line sm:grid-cols-2">{PILLARS.map(([t, x]) => <div key={t} className="bg-ink p-8"><h3 className="font-display text-xl font-bold text-acid">{t}</h3><p className="mt-3 text-sm text-white/55">{x}</p></div>)}</div></div></section>
-    <CTA /></>;
+    <section id="ecosystem" className="relative scroll-mt-16 overflow-hidden py-28 md:py-40">
+      <div aria-hidden="true" className="pointer-events-none absolute inset-0">
+        <span className="absolute left-1/2 top-24 h-[34rem] w-[34rem] -translate-x-1/2 rounded-full border border-white/[0.06] md:h-[42rem] md:w-[42rem]" />
+        <span className="absolute -left-24 bottom-8 h-56 w-56 rounded-full border border-white/[0.05]" />
+        <span className="absolute right-[8%] top-[14%] h-2.5 w-2.5 rounded-full bg-paper/25" />
+      </div>
+      <div className="wrap relative">
+        <p className="kicker mb-5">The TECH172 universe</p>
+        <h2 className="font-display type-universe max-w-5xl">One Universe.<br />Three Worlds.<br />Infinite Possibilities.</h2>
+        <div className="mt-16 grid gap-4 md:mt-24 md:grid-cols-3">{DIVISIONS.map(d => <Link key={d.key} href={d.href} data-service={d.label} className="group relative flex min-h-[22rem] flex-col justify-end overflow-hidden border border-line bg-coal/80 p-8 transition hover:border-paper/30 md:min-h-[26rem]">
+          <span aria-hidden className={`pointer-events-none absolute rounded-full border border-white/[0.08] ${worlds[d.key].place}`} />
+          <div className="relative"><p className="kicker">{worlds[d.key].name}</p>
+            <h3 className="font-display mt-3 text-[clamp(1.85rem,3vw,2.5rem)] leading-tight">TECH172{d.sub && <><br />{d.sub}</>}</h3>
+            <p className="mt-4 max-w-xs text-sm leading-relaxed text-mute">{d.intro}</p>
+            <span className="mt-6 inline-flex items-center gap-2 text-xs font-medium uppercase tracking-[0.16em] text-mute transition group-hover:text-paper">Explore division <ArrowUpRight size={16} className="transition group-hover:rotate-45" /></span></div></Link>)}</div>
+      </div>
+    </section>
+    <section data-companion="tech" className="wrap border-t border-line py-24 md:py-32"><Head kicker="What we do" title="Everything your growth needs, under one roof." /><ServiceTabs /></section>
+    <section data-companion="work" className="wrap border-t border-line py-24 md:py-32"><div className="flex flex-wrap items-end justify-between gap-6"><Head kicker="Our work" title="Selected projects" /><Link href="/work/" className="btn btn-ghost mb-12">View all work</Link></div><WorkGrid /></section>
+    <section data-companion="industries" className="border-t border-line py-24 md:py-32"><div className="wrap"><Head kicker="Industries" title="Who we work with" />
+      <div className="grid border-l border-t border-line sm:grid-cols-2 lg:grid-cols-4">{INDUSTRIES.map(i => <div key={i} data-service={i} className="group border-b border-r border-line p-8 transition hover:bg-acid"><p className="font-display text-[clamp(1.35rem,2.4vw,1.7rem)] leading-tight transition group-hover:text-ink">{i}</p></div>)}</div></div></section>
+    <section data-companion="about" className="relative overflow-hidden border-t border-line py-24 md:py-32"><div className="soft-light absolute -left-20 bottom-0 h-96 w-96" />
+      <div className="wrap relative grid gap-16 lg:grid-cols-2"><Reveal><p className="kicker mb-4">Why TECH172</p><h2 className="font-display type-section">MORE THAN AN AGENCY. <span className="outline-text">A COMPLETE GROWTH ECOSYSTEM.</span></h2>
+        <p className="mt-8 max-w-lg text-lg leading-relaxed text-mute">Most businesses juggle a web developer, an ad agency, a video team and a CRM vendor who never talk to each other. We bring them into one team: the reel we shoot runs in the campaign we manage, every lead lands in an automated WhatsApp flow, and the website converts the click.</p></Reveal>
+        <div className="grid gap-px self-end bg-line sm:grid-cols-2">{PILLARS.map(([t, x]) => <div key={t} className="bg-coal p-8"><h3 className="font-display text-2xl text-paper">{t}</h3><p className="mt-3 text-sm leading-relaxed text-mute">{x}</p></div>)}</div></div></section>
+    <div data-companion="contact"><CTA /></div></>;
 }
