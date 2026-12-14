@@ -8,3 +8,8 @@ out
 .env.test.local
 .env.production.local
 .companion-api-stash
+
+.env
+.env.local
+.env.*.local
+push-error.txt
