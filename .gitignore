@@ -13,3 +13,11 @@ out
 .env.local
 .env.*.local
 push-error.txt
+
+.env
+.env.local
+.env.*.local
+env.example.txt
+push-error.txt
+.wrangler
+*.tsbuildinfo
