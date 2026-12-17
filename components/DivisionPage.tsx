@@ -2,10 +2,16 @@ import { Division } from '@/lib/data';
 import { ServiceList } from './Interactive';
 import { Buttons, Head } from './ui';
 import CTA from './CTA';
+import JsonLd from './JsonLd';
+import TrackView from './TrackView';
+import { crumbs, serviceLd } from '@/lib/seo';
 const steps = [['Discover', 'We learn your business, customers and goals.'], ['Plan', 'We map the strategy, channels and deliverables.'], ['Build', 'We design, produce and launch.'], ['Grow', 'We measure, refine and scale what works.']];
 export default function DivisionPage({ d, children }: { d: Division; children?: React.ReactNode }) {
   const zone = d.key === 'ai' ? 'intelligence' : d.key;
+  const name = d.sub ? `TECH172 ${d.sub[0] + d.sub.slice(1).toLowerCase()}` : 'TECH172';
   return <>
+    <JsonLd data={[serviceLd(`${name}: ${d.label}`, d.href, d.intro, d.services), crumbs([`${name}`, d.href])]} />
+    <TrackView name={`${name}: ${d.label}`} category="Service" />
     <section data-companion={zone} className="relative overflow-hidden pb-20 pt-40"><div className="grid-bg absolute inset-0" />
       <div className="soft-light absolute -left-20 top-32 h-96 w-96" />
       <div className="wrap relative"><p className="kicker mb-6">{d.label}</p>

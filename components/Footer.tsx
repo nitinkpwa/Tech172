@@ -37,6 +37,7 @@ export default function Footer() {
             {i > 0 && <span className="mx-3 hidden text-white/25 lg:inline" aria-hidden="true">|</span>}
             <Link href={h} className="transition-colors duration-200 hover:text-paper">{l}</Link>
           </span>)}
+          <span className="inline-flex items-center"><span className="mx-3 hidden text-white/25 lg:inline" aria-hidden="true">|</span><Link href="/privacy/" className="transition-colors duration-200 hover:text-paper">Privacy</Link></span>
         </nav>
         <a href="#top" onClick={(e) => { e.preventDefault(); window.scrollTo({ top: 0, behavior: 'smooth' }); }} className="shrink-0 transition-colors duration-200 hover:text-paper">Back to top</a>
       </div>

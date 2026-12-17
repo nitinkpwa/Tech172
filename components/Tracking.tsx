@@ -1,0 +1,34 @@
+'use client';
+import Link from 'next/link';
+import Script from 'next/script';
+import { usePathname } from 'next/navigation';
+import { useEffect, useState } from 'react';
+import { GA4_ID, PIXEL_ID, flush, getConsent, pageview, setConsent, trackContact } from '@/lib/track';
+// Official Meta Pixel base code (no PageView: route changes are tracked below) + optional GA4 stub, in one inline script.
+const boot = `!function(f,b,e,v,n,t,s){if(f.fbq)return;n=f.fbq=function(){n.callMethod?n.callMethod.apply(n,arguments):n.queue.push(arguments)};if(!f._fbq)f._fbq=n;n.push=n;n.loaded=!0;n.version='2.0';n.queue=[];t=b.createElement(e);t.async=!0;t.src=v;s=b.getElementsByTagName(e)[0];s.parentNode.insertBefore(t,s)}(window,document,'script','https://connect.facebook.net/en_US/fbevents.js');fbq('init','${PIXEL_ID}');`
+  + (GA4_ID ? `window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments)}window.gtag=gtag;gtag('js',new Date());gtag('config','${GA4_ID}',{send_page_view:false});` : '');
+export default function Tracking() {
+  const path = usePathname();
+  const [consent, setC] = useState<string | null>('pending');
+  useEffect(() => setC(getConsent()), []);
+  useEffect(() => { if (consent === 'granted') pageview(path); }, [consent, path]);
+  useEffect(() => { // one delegated listener covers every WhatsApp, phone and email link, now and later
+    if (consent !== 'granted') return;
+    const h = (e: MouseEvent) => {
+      const href = (e.target as Element).closest?.('a')?.getAttribute('href') || '';
+      if (href.startsWith('https://wa.me/')) trackContact('whatsapp'); else if (href.startsWith('tel:')) trackContact('phone'); else if (href.startsWith('mailto:')) trackContact('email');
+    };
+    document.addEventListener('click', h);
+    return () => document.removeEventListener('click', h);
+  }, [consent]);
+  const choose = (v: 'granted' | 'denied') => { setConsent(v); setC(v); };
+  return <>
+    {consent === 'granted' && <>
+      <Script id="tracking-init" strategy="afterInteractive" onReady={flush}>{boot}</Script>
+      {GA4_ID && <Script id="gtag-lib" src={`https://www.googletagmanager.com/gtag/js?id=${GA4_ID}`} strategy="afterInteractive" />}
+    </>}
+    {consent === null && <div role="dialog" aria-label="Cookie preferences" data-companion-avoid className="fixed bottom-4 left-4 right-24 z-[60] border border-line bg-coal p-5 text-sm text-mute shadow-2xl md:right-auto md:max-w-sm">
+      <p>We use Google Analytics and Meta Pixel to understand visits and measure our ads. Allow them? See our <Link href="/privacy/" className="text-paper underline">privacy notice</Link>.</p>
+      <div className="mt-4 flex gap-3"><button onClick={() => choose('granted')} className="btn btn-acid !px-4 !py-2">Accept</button><button onClick={() => choose('denied')} className="btn btn-ghost !px-4 !py-2">Decline</button></div></div>}
+  </>;
+}

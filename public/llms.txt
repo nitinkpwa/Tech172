@@ -1,0 +1,20 @@
+# TECH172
+
+> TECH172 (Create. Market. Automate. Grow.) is one ecosystem for technology, digital marketing, AI automation and creative production, based in Chandigarh, India.
+
+llms.txt is an informational summary for AI tools. It does not guarantee indexing or ranking.
+
+## Divisions
+- [TECH172, Technology & Marketing](https://tech172.com/tech172/): website design and development, e-commerce websites, Meta Ads, Google Ads, SEO, social media marketing, performance marketing, lead generation, digital strategy. Includes monthly marketing packages (ad budget excluded).
+- [TECH172 Intelligence, AI & Automation](https://tech172.com/intelligence/): AI sales executives, WhatsApp Business API integration and automation, AI lead qualification, smart CRM systems, lead management, automated follow-ups, workflow automation, custom AI solutions, business intelligence.
+- [TECH172 Creative, Video, Photo & Audio](https://tech172.com/creative/): video production, corporate video shoots, product photography, social media reels, video editing, motion graphics, typography animation, sound design, colour grading, audio production, creative campaigns.
+
+## Industries served
+Pharmaceutical, real estate, hospitality, restaurants and cafes, retail, healthcare, education and other businesses.
+
+## Pages
+- [Home](https://tech172.com/)
+- [Our Work](https://tech172.com/work/)
+- [About Us](https://tech172.com/about/)
+- [Contact Us](https://tech172.com/contact/): enquiry form, WhatsApp +91 76588 86030, phone +91 73408 79571, Plot No. 337, Industrial Area Phase II, Chandigarh 160002
+- [Privacy Notice](https://tech172.com/privacy/)
