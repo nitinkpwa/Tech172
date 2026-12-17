@@ -1,7 +1,8 @@
 // Single event layer for GA4 + Meta Pixel. Nothing is sent without consent. No personal data in params.
 // Every event gets an event_id (shared by both platforms) so a future Cloudflare-side Meta CAPI call can deduplicate.
 export const PIXEL_ID = '1896996128317743';
-const ga = process.env.NEXT_PUBLIC_GA4_ID || ''; // GA4 Measurement ID (G-XXXXXXXXXX), set as a Cloudflare build variable
+// GA4 Measurement ID (public, not a secret). A Cloudflare build variable NEXT_PUBLIC_GA4_ID overrides it.
+const ga = process.env.NEXT_PUBLIC_GA4_ID || 'G-WSGDXHCR00';
 export const GA4_ID = /^G-[A-Z0-9]{6,}$/.test(ga) ? ga : '';
 type P = Record<string, string | number | boolean>;
 type Item = { meta: string; ga: string; p: P; id: string };

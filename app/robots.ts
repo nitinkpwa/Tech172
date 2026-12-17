@@ -1,7 +1,7 @@
 import type { MetadataRoute } from 'next';
 import { SITE } from '@/lib/seo';
 export const dynamic = 'force-static';
-const search = ['Googlebot', 'Bingbot', 'OAI-SearchBot', 'PerplexityBot']; // search / answer-engine crawlers
+const search = ['Googlebot', 'Bingbot', 'OAI-SearchBot', 'PerplexityBot', 'Claude-SearchBot', 'Claude-User']; // search, answer-engine and user-requested fetchers
 const training = ['GPTBot', 'Google-Extended', 'CCBot', 'ClaudeBot']; // model-training crawlers: separate decision, blocked by default
 export default function robots(): MetadataRoute.Robots {
   return { rules: [
