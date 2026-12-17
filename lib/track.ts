@@ -30,7 +30,7 @@ const uid = () => (typeof crypto !== 'undefined' && crypto.randomUUID ? crypto.r
 const CAPI_EVENTS = ['PageView', 'Contact', 'Lead', 'CompleteRegistration'];
 async function server(i: Item) {
   if (!CAPI_EVENTS.includes(i.meta)) return; // other events (ViewContent, Schedule) stay browser-only
-  for (let n = 0; n < 10 && !cookie('_fbp'); n++) await new Promise(r => setTimeout(r, 150)); // give the Pixel time to set _fbp
+  for (let n = 0; n < 6 && !cookie('_fbp'); n++) await new Promise(r => setTimeout(r, 100)); // brief wait for the Pixel to set _fbp; short so a visitor leaving the page can't orphan the browser event
   const body = JSON.stringify({ event_name: i.meta, event_id: i.id, event_source_url: location.href, fbp: cookie('_fbp'), fbc: fbc() }); // undefined fbp/fbc are dropped
   const init = { method: 'POST', body, keepalive: true };
   try { const r = await fetch(CAPI_URL, { ...init, headers: { 'Content-Type': 'application/json' } }); log('CAPI', i.meta, i.id, r.status); }

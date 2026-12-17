@@ -4,8 +4,10 @@ import Script from 'next/script';
 import { usePathname } from 'next/navigation';
 import { useEffect, useState } from 'react';
 import { GA4_ID, PIXEL_ID, contactMethod, flush, getConsent, pageview, setConsent, trackContact } from '@/lib/track';
-// Official Meta Pixel base code (no PageView: route changes are tracked below) + optional GA4 stub, in one inline script.
-const boot = `!function(f,b,e,v,n,t,s){if(f.fbq)return;n=f.fbq=function(){n.callMethod?n.callMethod.apply(n,arguments):n.queue.push(arguments)};if(!f._fbq)f._fbq=n;n.push=n;n.loaded=!0;n.version='2.0';n.queue=[];t=b.createElement(e);t.async=!0;t.src=v;s=b.getElementsByTagName(e)[0];s.parentNode.insertBefore(t,s)}(window,document,'script','https://connect.facebook.net/en_US/fbevents.js');fbq('init','${PIXEL_ID}');`
+// Official Meta Pixel base code. No automatic PageView, and disablePushState stops Meta's own PageView on route changes
+// (those carry no event_id and cannot be deduplicated). Every PageView is sent by lib/track.ts with an event_id.
+// (no PageView in the snippet: route changes are tracked below) + optional GA4 stub, in one inline script.
+const boot = `!function(f,b,e,v,n,t,s){if(f.fbq)return;n=f.fbq=function(){n.callMethod?n.callMethod.apply(n,arguments):n.queue.push(arguments)};if(!f._fbq)f._fbq=n;n.push=n;n.loaded=!0;n.version='2.0';n.queue=[];t=b.createElement(e);t.async=!0;t.src=v;s=b.getElementsByTagName(e)[0];s.parentNode.insertBefore(t,s)}(window,document,'script','https://connect.facebook.net/en_US/fbevents.js');fbq.disablePushState=true;fbq('init','${PIXEL_ID}');`
   + (GA4_ID ? `window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments)}window.gtag=gtag;gtag('js',new Date());gtag('config','${GA4_ID}',{send_page_view:false});` : '');
 export default function Tracking() {
   const path = usePathname();

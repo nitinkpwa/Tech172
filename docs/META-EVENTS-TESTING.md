@@ -9,6 +9,11 @@
 3. Meta merges the two copies using `event_name` + `event_id`.
 The Meta access token exists only inside the Worker. Nothing secret is in this site.
 
+## Deduplication rules
+- One `event_id` per action, used for both the browser `fbq` call and the Worker request (`lib/track.ts`, the only place `fbq('track')` is called).
+- The Pixel snippet sets `fbq.disablePushState = true`, so Meta's own automatic route-change PageView (which has no event_id) is off.
+- There is no PageView inside the base code. Do not add one.
+
 ## Events
 | Event | Fires when |
 |---|---|
