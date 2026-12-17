@@ -8,6 +8,14 @@ type P = Record<string, string | number | boolean>;
 type Item = { meta: string; ga: string; p: P; id: string };
 type W = { fbq?: (...a: unknown[]) => void; gtag?: (...a: unknown[]) => void };
 const KEY = 'tech172-consent';
+// Meta Conversions API Worker. The access token lives only in that Worker, never in this site.
+const CAPI_URL = process.env.NEXT_PUBLIC_CAPI_URL || 'https://tech172-capi.tech172.workers.dev/event';
+const debug = () => { try { return process.env.NODE_ENV !== 'production' || localStorage.getItem('tech172-debug') === '1'; } catch { return false; } };
+const log = (...a: unknown[]) => { if (debug()) console.debug('[tech172:track]', ...a); };
+const cookie = (n: string) => document.cookie.match(new RegExp('(?:^|; )' + n + '=([^;]*)'))?.[1];
+const fbc = () => { const c = cookie('_fbc'); if (c) return c; const id = new URLSearchParams(location.search).get('fbclid'); return id ? `fb.1.${Date.now()}.${id}` : undefined; };
+const seen = new Map<string, number>();
+const dup = (k: string, ms: number) => { if (getConsent() !== 'granted') return true; const n = Date.now(); if ((seen.get(k) || 0) + ms > n) return true; seen.set(k, n); return false; };
 let queue: Item[] = [];
 let lastPath = '';
 const w = () => window as unknown as W;
@@ -18,9 +26,23 @@ export function setConsent(v: 'granted' | 'denied') {
   lastPath = '';
 }
 const uid = () => (typeof crypto !== 'undefined' && crypto.randomUUID ? crypto.randomUUID() : `${Date.now()}-${Math.random().toString(36).slice(2)}`);
+// Server copy of the same event, same event_id, so Meta merges it with the browser Pixel event. Never throws.
+async function server(i: Item) {
+  for (let n = 0; n < 10 && !cookie('_fbp'); n++) await new Promise(r => setTimeout(r, 150)); // give the Pixel time to set _fbp
+  const body = JSON.stringify({ event_name: i.meta, event_id: i.id, event_time: Math.floor(Date.now() / 1000), event_source_url: location.href,
+    action_source: 'website', fbp: cookie('_fbp'), fbc: fbc(), custom_data: i.p }); // undefined fbp/fbc are dropped
+  const init = { method: 'POST', body, keepalive: true };
+  try { const r = await fetch(CAPI_URL, { ...init, headers: { 'Content-Type': 'application/json' } }); log('CAPI', i.meta, i.id, r.status); }
+  catch { // CORS preflight not allowed or network error: retry once as a simple request (request is delivered; response is not readable)
+    try { await fetch(CAPI_URL, { ...init, mode: 'no-cors', headers: { 'Content-Type': 'text/plain' } }); log('CAPI (no-cors retry)', i.meta, i.id); }
+    catch (e) { log('CAPI failed, browser event unaffected', i.meta, i.id, e); }
+  }
+}
 function send(i: Item) {
+  log('event', i.meta, i.id, i.p);
   w().fbq?.('track', i.meta, i.p, { eventID: i.id });
   w().gtag?.('event', i.ga, { ...i.p, event_id: i.id });
+  server(i).catch(() => {});
 }
 function emit(i: Item) {
   if (getConsent() !== 'granted') return;
@@ -30,8 +52,10 @@ export const flush = () => { const q = queue; queue = []; q.forEach(send); };
 // metaName: Meta standard event. gaName: GA4 event name.
 export const track = (metaName: string, gaName: string, p: P = {}) => emit({ meta: metaName, ga: gaName, p, id: uid() });
 export function pageview(path: string) { if (path === lastPath) return; lastPath = path; emit({ meta: 'PageView', ga: 'page_view', p: {}, id: uid() }); }
-export const trackContact = (method: 'whatsapp' | 'phone' | 'email') => track('Contact', 'contact', { method, page_path: window.location.pathname });
-export const trackLead = (p: P) => track('Lead', 'generate_lead', p);
+export const trackContact = (method: 'whatsapp' | 'phone' | 'email') => !dup('contact:' + method, 3000) && track('Contact', 'contact', { method, page_path: window.location.pathname });
+export const trackLead = (p: P) => !dup('lead', 10000) && track('Lead', 'generate_lead', p);
+// No sign-up feature exists yet. Call only after an account is actually created.
+export const trackRegistration = (p: P = {}) => track('CompleteRegistration', 'sign_up', p);
 export const trackViewContent = (name: string, category: string) => track('ViewContent', 'view_service', { content_name: name, content_category: category });
 // No booking feature exists yet. Call this only after a booking is confirmed.
 export const trackSchedule = (p: P = {}) => track('Schedule', 'schedule', p);
