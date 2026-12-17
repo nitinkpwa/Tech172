@@ -5,7 +5,7 @@
 2. `lib/track.ts` creates one `event_id` per event and sends it twice:
    - Browser: `fbq('track', name, params, { eventID })` (and GA4 `gtag`).
    - Server copy: `POST https://tech172-capi.tech172.workers.dev/event` with JSON
-     `{ event_name, event_id, event_time, event_source_url, action_source, fbp, fbc, custom_data }`.
+     `{ event_name, event_id, event_source_url, fbp, fbc }` (fbp/fbc only when the cookies exist). The Worker adds client IP, user agent and time from the request.
 3. Meta merges the two copies using `event_name` + `event_id`.
 The Meta access token exists only inside the Worker. Nothing secret is in this site.
 
@@ -13,11 +13,11 @@ The Meta access token exists only inside the Worker. Nothing secret is in this s
 | Event | Fires when |
 |---|---|
 | PageView | each page load and each in-site navigation (once per path) |
-| Contact | click on a WhatsApp, `tel:` or `mailto:` link (repeat clicks within 3s ignored) |
+| Contact | click on any WhatsApp link (Let's Talk, floating button, chatbot, packages), `tel:`, `mailto:`, or a contact button such as Start a Project (repeat clicks on the same button within 3s ignored). The plain "Contact" menu link is not counted |
 | Lead | enquiry form passes validation and hands off to WhatsApp (repeats within 10s ignored) |
 | CompleteRegistration | `trackRegistration()` exists but is not wired: the site has no sign-up. Call it only after an account is created |
-| ViewContent / Schedule | also sent the same way (service pages / `trackSchedule()` once booking exists) |
-Params contain no name, phone, email or message text.
+| ViewContent / Schedule | browser Pixel and GA4 only, not sent to the Worker (service pages / `trackSchedule()` once booking exists) |
+The browser Pixel call for these four events is `fbq('track', name, {}, { eventID })`. No name, phone, email or message text is ever sent.
 
 ## Test in the browser
 1. Open tech172.com in a private window. In DevTools Console run `localStorage.setItem('tech172-debug','1')`, reload, click **Accept**.

@@ -3,7 +3,7 @@ import Link from 'next/link';
 import Script from 'next/script';
 import { usePathname } from 'next/navigation';
 import { useEffect, useState } from 'react';
-import { GA4_ID, PIXEL_ID, flush, getConsent, pageview, setConsent, trackContact } from '@/lib/track';
+import { GA4_ID, PIXEL_ID, contactMethod, flush, getConsent, pageview, setConsent, trackContact } from '@/lib/track';
 // Official Meta Pixel base code (no PageView: route changes are tracked below) + optional GA4 stub, in one inline script.
 const boot = `!function(f,b,e,v,n,t,s){if(f.fbq)return;n=f.fbq=function(){n.callMethod?n.callMethod.apply(n,arguments):n.queue.push(arguments)};if(!f._fbq)f._fbq=n;n.push=n;n.loaded=!0;n.version='2.0';n.queue=[];t=b.createElement(e);t.async=!0;t.src=v;s=b.getElementsByTagName(e)[0];s.parentNode.insertBefore(t,s)}(window,document,'script','https://connect.facebook.net/en_US/fbevents.js');fbq('init','${PIXEL_ID}');`
   + (GA4_ID ? `window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments)}window.gtag=gtag;gtag('js',new Date());gtag('config','${GA4_ID}',{send_page_view:false});` : '');
@@ -14,10 +14,7 @@ export default function Tracking() {
   useEffect(() => { if (consent === 'granted') pageview(path); }, [consent, path]);
   useEffect(() => { // one delegated listener covers every WhatsApp, phone and email link, now and later
     if (consent !== 'granted') return;
-    const h = (e: MouseEvent) => {
-      const href = (e.target as Element).closest?.('a')?.getAttribute('href') || '';
-      if (href.startsWith('https://wa.me/')) trackContact('whatsapp'); else if (href.startsWith('tel:')) trackContact('phone'); else if (href.startsWith('mailto:')) trackContact('email');
-    };
+    const h = (e: MouseEvent) => { const a = (e.target as Element).closest?.('a') ?? null; const m = contactMethod(a); if (m) trackContact(m, a?.getAttribute('href') || ''); }; // per-button duplicate guard
     document.addEventListener('click', h);
     return () => document.removeEventListener('click', h);
   }, [consent]);

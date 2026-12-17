@@ -27,10 +27,11 @@ export function setConsent(v: 'granted' | 'denied') {
 }
 const uid = () => (typeof crypto !== 'undefined' && crypto.randomUUID ? crypto.randomUUID() : `${Date.now()}-${Math.random().toString(36).slice(2)}`);
 // Server copy of the same event, same event_id, so Meta merges it with the browser Pixel event. Never throws.
+const CAPI_EVENTS = ['PageView', 'Contact', 'Lead', 'CompleteRegistration'];
 async function server(i: Item) {
+  if (!CAPI_EVENTS.includes(i.meta)) return; // other events (ViewContent, Schedule) stay browser-only
   for (let n = 0; n < 10 && !cookie('_fbp'); n++) await new Promise(r => setTimeout(r, 150)); // give the Pixel time to set _fbp
-  const body = JSON.stringify({ event_name: i.meta, event_id: i.id, event_time: Math.floor(Date.now() / 1000), event_source_url: location.href,
-    action_source: 'website', fbp: cookie('_fbp'), fbc: fbc(), custom_data: i.p }); // undefined fbp/fbc are dropped
+  const body = JSON.stringify({ event_name: i.meta, event_id: i.id, event_source_url: location.href, fbp: cookie('_fbp'), fbc: fbc() }); // undefined fbp/fbc are dropped
   const init = { method: 'POST', body, keepalive: true };
   try { const r = await fetch(CAPI_URL, { ...init, headers: { 'Content-Type': 'application/json' } }); log('CAPI', i.meta, i.id, r.status); }
   catch { // CORS preflight not allowed or network error: retry once as a simple request (request is delivered; response is not readable)
@@ -40,7 +41,7 @@ async function server(i: Item) {
 }
 function send(i: Item) {
   log('event', i.meta, i.id, i.p);
-  w().fbq?.('track', i.meta, i.p, { eventID: i.id });
+  w().fbq?.('track', i.meta, CAPI_EVENTS.includes(i.meta) ? {} : i.p, { eventID: i.id });
   w().gtag?.('event', i.ga, { ...i.p, event_id: i.id });
   server(i).catch(() => {});
 }
@@ -52,7 +53,16 @@ export const flush = () => { const q = queue; queue = []; q.forEach(send); };
 // metaName: Meta standard event. gaName: GA4 event name.
 export const track = (metaName: string, gaName: string, p: P = {}) => emit({ meta: metaName, ga: gaName, p, id: uid() });
 export function pageview(path: string) { if (path === lastPath) return; lastPath = path; emit({ meta: 'PageView', ga: 'page_view', p: {}, id: uid() }); }
-export const trackContact = (method: 'whatsapp' | 'phone' | 'email') => !dup('contact:' + method, 3000) && track('Contact', 'contact', { method, page_path: window.location.pathname });
+// Which kind of contact action is this link? WhatsApp (incl. Let's Talk), phone, email, or a contact CTA button.
+export function contactMethod(a: Element | null): 'whatsapp' | 'phone' | 'email' | 'cta' | '' {
+  const href = a?.getAttribute('href') || '';
+  if (href.startsWith('https://wa.me/')) return 'whatsapp';
+  if (href.startsWith('tel:')) return 'phone';
+  if (href.startsWith('mailto:')) return 'email';
+  if (/^\/contact\/?(\?|#|$)/.test(href) && /\bbtn\b/.test(a?.className || '')) return 'cta'; // buttons like "Start a Project", not the plain menu link
+  return '';
+}
+export const trackContact = (method: 'whatsapp' | 'phone' | 'email' | 'cta', target = '') => !dup('contact:' + (target || method), 3000) && track('Contact', 'contact', { method, page_path: window.location.pathname });
 export const trackLead = (p: P) => !dup('lead', 10000) && track('Lead', 'generate_lead', p);
 // No sign-up feature exists yet. Call only after an account is actually created.
 export const trackRegistration = (p: P = {}) => track('CompleteRegistration', 'sign_up', p);

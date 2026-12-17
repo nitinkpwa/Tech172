@@ -15,7 +15,7 @@ export default function EnquiryForm() {
   return <form onSubmit={submit} className="grid gap-6 border border-line bg-coal/80 p-6 md:grid-cols-2 md:p-10">
     <label className="text-sm text-mute">Name<input required name="name" className={input} placeholder="Your name" /></label>
     <label className="text-sm text-mute">Business name<input name="business" className={input} placeholder="Company or brand" /></label>
-    <label className="text-sm text-mute">Phone number<input required name="phone" type="tel" pattern="[0-9+\s-]{7,}" className={input} placeholder="+91" /></label>
+    <label className="text-sm text-mute">Phone number<input required name="phone" type="tel" pattern="[0-9+\s\-]{7,}" className={input} placeholder="+91" /></label>
     <label className="text-sm text-mute">Industry<select required name="industry" defaultValue="" className={input}><option value="" disabled>Select industry</option>{INDUSTRIES.map(i => <option key={i}>{i}</option>)}</select></label>
     <label className="text-sm text-mute md:col-span-2">Interested division<select required name="division" defaultValue="" className={input}><option value="" disabled>Select division</option>{DIVISIONS.map(d => <option key={d.key}>{d.label}</option>)}<option>Not sure yet</option></select></label>
     <label className="text-sm text-mute md:col-span-2">Message<textarea name="message" rows={4} className={input} placeholder="Tell us about your project" /></label>
