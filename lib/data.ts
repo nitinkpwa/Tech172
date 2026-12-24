@@ -1,5 +1,9 @@
 export const WA = 'https://wa.me/917658886030';
 export const wa = (t: string) => `${WA}?text=${encodeURIComponent(t)}`;
+export const WA_FAB_MESSAGE = 'Hi TECH172! I would like to know more about your services.';
+export const WA_TEKO_MESSAGE = "Hi TECH172! TEKO brought me here. I'd like to know more about your services.";
+export const WA_FAB_HREF = wa(WA_FAB_MESSAGE);
+export const WA_TEKO_HREF = wa(WA_TEKO_MESSAGE);
 // Replace placeholders with real details when available
 export const CONTACT = { whatsapp: '+91 76588 86030', phone: '+91 73408 79571', tel: 'tel:+917340879571',
   address: 'Plot No. 337, Industrial Area Phase II, Chandigarh 160002',

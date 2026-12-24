@@ -3,6 +3,7 @@ import Link from 'next/link';
 import Script from 'next/script';
 import { usePathname } from 'next/navigation';
 import { useEffect, useState } from 'react';
+import { captureAttribution, persistAttribution } from '@/lib/attribution';
 import { GA4_ID, PIXEL_ID, contactMethod, flush, getConsent, pageview, setConsent, trackContact } from '@/lib/track';
 // Official Meta Pixel base code. No automatic PageView, and disablePushState stops Meta's own PageView on route changes
 // (those carry no event_id and cannot be deduplicated). Every PageView is sent by lib/track.ts with an event_id.
@@ -13,7 +14,13 @@ export default function Tracking() {
   const path = usePathname();
   const [consent, setC] = useState<string | null>('pending');
   useEffect(() => setC(getConsent()), []);
-  useEffect(() => { if (consent === 'granted') pageview(path); }, [consent, path]);
+  useEffect(() => { captureAttribution(); if (consent === 'granted') { persistAttribution(); pageview(path); } }, [consent, path]);
+  useEffect(() => { // Pixel stub can appear after the first queued events; flush once fbq exists
+    if (consent !== 'granted') return;
+    const t = window.setInterval(() => { if ((window as unknown as { fbq?: unknown }).fbq) { flush(); window.clearInterval(t); } }, 50);
+    const stop = window.setTimeout(() => window.clearInterval(t), 5000);
+    return () => { window.clearInterval(t); window.clearTimeout(stop); };
+  }, [consent]);
   useEffect(() => { // one delegated listener covers every WhatsApp, phone and email link, now and later
     if (consent !== 'granted') return;
     const h = (e: MouseEvent) => { const a = (e.target as Element).closest?.('a') ?? null; const m = contactMethod(a); if (m) trackContact(m, a?.getAttribute('href') || ''); }; // per-button duplicate guard

@@ -1,16 +1,20 @@
 'use client';
 import { useState } from 'react';
 import { Send } from 'lucide-react';
-import { trackLead } from '@/lib/track';
+import { makeRef } from '@/lib/attribution';
+import { saveEnquiry, trackLead } from '@/lib/track';
 import { DIVISIONS, INDUSTRIES, wa } from '@/lib/data';
 const input = 'w-full border-b border-line bg-transparent py-3 text-paper outline-none transition focus:border-paper placeholder:text-mute/70';
 export default function EnquiryForm() {
   const [sent, setSent] = useState(false);
   function submit(e: React.FormEvent<HTMLFormElement>) {
     e.preventDefault(); const f = new FormData(e.currentTarget); const g = (k: string) => String(f.get(k) || '-');
-    const msg = `New enquiry for TECH172\nName: ${g('name')}\nBusiness: ${g('business')}\nPhone: ${g('phone')}\nIndustry: ${g('industry')}\nDivision: ${g('division')}\nMessage: ${g('message')}`;
+    // Lead fires here: the form has passed validation and is being handed to WhatsApp. No name/phone/message is sent to Meta.
+    const leadId = trackLead({ content_name: 'Enquiry form', content_category: g('division'), industry: g('industry') });
+    const ref = leadId ? makeRef() : ''; // reference exists only when tracking is allowed; it links this enquiry to the visit
+    const msg = `New enquiry for TECH172\nName: ${g('name')}\nBusiness: ${g('business')}\nPhone: ${g('phone')}\nIndustry: ${g('industry')}\nDivision: ${g('division')}\nMessage: ${g('message')}` + (ref ? `\nRef: ${ref}` : '');
     window.open(wa(msg), '_blank', 'noopener'); setSent(true);
-    trackLead({ content_name: 'Enquiry form', content_category: g('division'), industry: g('industry') }); // fires only after validated submit; no name/phone/message sent
+    if (ref) void saveEnquiry(ref, leadId);
   }
   return <form onSubmit={submit} className="grid gap-6 border border-line bg-coal/80 p-6 md:grid-cols-2 md:p-10">
     <label className="text-sm text-mute">Name<input required name="name" className={input} placeholder="Your name" /></label>

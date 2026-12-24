@@ -1,13 +1,12 @@
 import type { Metadata } from 'next';
 import { DM_Serif_Display, Manrope } from 'next/font/google';
-import { MessageCircle } from 'lucide-react';
 import Nav from '@/components/Nav';
 import Footer from '@/components/Footer';
 import Starfield from '@/components/Starfield';
 import SpaceCompanion from '@/components/SpaceCompanion';
+import WhatsAppButton from '@/components/WhatsAppButton';
 import Tracking from '@/components/Tracking';
 import JsonLd from '@/components/JsonLd';
-import { wa } from '@/lib/data';
 import { SITE, meta, siteLd } from '@/lib/seo';
 import './globals.css';
 
@@ -47,7 +46,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
         <Nav />
         <main>{children}</main>
         <Footer />
-        <a href={wa('Hi TECH172!')} target="_blank" rel="noopener noreferrer" data-companion-avoid aria-label="Chat on WhatsApp" className="fixed bottom-5 right-5 z-50 grid h-14 w-14 place-items-center rounded-full border border-white/10 bg-acid text-ink transition hover:bg-transparent hover:text-paper"><MessageCircle /></a>
+        <WhatsAppButton />
         <SpaceCompanion />
         <JsonLd data={siteLd} />
         <Tracking />

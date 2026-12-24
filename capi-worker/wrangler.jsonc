@@ -1,0 +1,19 @@
+{
+  "name": "tech172-capi",
+  "main": "src/index.ts",
+  "compatibility_date": "2026-12-17",
+  "keep_vars": false,
+  "preview_urls": true,
+
+  "vars": {
+    "META_DATASET_ID": "1896996128317743"
+  },
+
+  "kv_namespaces": [
+    {
+      "binding": "ENQUIRY_KV",
+      "id": "0fb033315b1141f99b1d3482f84ba1c1",
+      "remote": true
+    }
+  ]
+}
