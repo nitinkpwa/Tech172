@@ -180,12 +180,6 @@ export default function ServicePage({ s }: { s: ServicePageData }) {
     </section>
 
     <section className="wrap border-t border-line py-14 sm:py-20 md:py-24">
-      <Head kicker="Work" title="Portfolio and proof" />
-      <p className="max-w-2xl text-base leading-relaxed text-mute sm:text-lg">Public case studies are still being prepared. We do not publish invented clients, results or testimonials. You can review the current portfolio slots and ask the studio for relevant examples in conversation.</p>
-      <Link href="/work/" className="btn btn-ghost mt-8 w-full sm:w-auto">View work <ArrowUpRight size={16} /></Link>
-    </section>
-
-    <section className="wrap border-t border-line py-14 sm:py-20 md:py-24">
       <Head kicker="Questions" title="Frequently asked questions" />
       <FaqList items={s.faqs} />
     </section>

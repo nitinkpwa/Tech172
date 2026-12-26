@@ -1,4 +1,4 @@
-import { CONTACT, DIVISIONS, INDUSTRIES, PACKAGES, PILLARS, WORK } from '../data';
+import { CONTACT, DIVISIONS, INDUSTRIES, PACKAGES, PILLARS } from '../data';
 import type { CompanionContext, CompanionIntent, ChatMessage } from './types';
 
 const SECTION_LABELS: Record<string, string> = {
@@ -39,7 +39,7 @@ ${packages}
 
 Industries: ${INDUSTRIES.join(', ')}.
 Pillars: ${PILLARS.map(([name, line]) => `${name} — ${line}`).join(' ')}
-Portfolio pieces on the site (case studies are still being added): ${WORK.map(item => item.t).join(', ')}.
+Public portfolio and case studies are not published on the site. If asked for examples, invite them to WhatsApp for a relevant conversation.
 
 Visitor context, for your awareness only. Never say that you are tracking, watching, or monitoring them:
 - Path: ${context.path || '/'}

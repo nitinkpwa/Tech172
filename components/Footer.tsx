@@ -15,7 +15,6 @@ const company = [
   ['Services overview', '/services/'],
   ['About', '/about/'],
   ['Contact', '/contact/'],
-  ['Work / Portfolio', '/work/'],
   ['Privacy Policy', '/privacy/'],
 ] as const;
 

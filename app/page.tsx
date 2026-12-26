@@ -3,7 +3,7 @@ import { ArrowUpRight } from 'lucide-react';
 import Hero from '@/components/Hero';
 import CTA from '@/components/CTA';
 import Reveal from '@/components/Reveal';
-import { ServiceTabs, WorkGrid } from '@/components/Interactive';
+import { ServiceTabs } from '@/components/Interactive';
 import { Head } from '@/components/ui';
 import { BRAND, divisionBrandName } from '@/lib/brand';
 import { DIVISIONS, INDUSTRIES, PILLARS } from '@/lib/data';
@@ -34,7 +34,6 @@ export default function Home() {
       </div>
     </section>
     <section data-companion="tech" className="wrap border-t border-line py-14 sm:py-20 md:py-32"><Head kicker="What we do" title="Everything your growth needs, under one roof." /><ServiceTabs /></section>
-    <section data-companion="work" className="wrap border-t border-line py-14 sm:py-20 md:py-32"><div className="mb-8 flex flex-col gap-4 sm:mb-0 sm:flex-row sm:flex-wrap sm:items-end sm:justify-between sm:gap-6"><Head kicker="Our work" title="Selected projects" /><Link href="/work/" className="btn btn-ghost w-full sm:mb-12 sm:w-auto">View all work</Link></div><WorkGrid /></section>
     <section data-companion="industries" className="border-t border-line py-20 sm:py-24 md:py-32"><div className="wrap"><Head kicker="Industries" title="Who we work with" />
       <div className="grid border-l border-t border-line sm:grid-cols-2 lg:grid-cols-4">{INDUSTRIES.map(i => <div key={i} data-service={i} className="group border-b border-r border-line p-5 transition hover:bg-acid sm:p-8"><p className="font-display text-[clamp(1.25rem,2.4vw,1.7rem)] leading-tight transition group-hover:text-ink">{i}</p></div>)}</div></div></section>
     <section data-companion="about" className="relative overflow-hidden border-t border-line py-14 sm:py-20 md:py-32"><div className="soft-light absolute -left-20 bottom-0 h-96 w-96" />

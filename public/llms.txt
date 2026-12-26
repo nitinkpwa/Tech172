@@ -40,7 +40,6 @@ Pharmaceutical, real estate, hospitality, restaurants and cafes, retail, healthc
 
 ## Pages
 - [Home](https://tech172.com/)
-- [Our Work](https://tech172.com/work/)
 - [About Us](https://tech172.com/about/)
 - [Contact Us](https://tech172.com/contact/): enquiry form, WhatsApp +91 76588 86030, phone +91 73408 79571, Plot No. 337, Industrial Area Phase II, Chandigarh 160002
 - [Privacy Notice](https://tech172.com/privacy/)

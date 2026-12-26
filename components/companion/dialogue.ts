@@ -26,7 +26,7 @@ export function contextLine(pathname: string) {
   if (pathname.startsWith('/creative')) return "Want to see what we're building?";
   if (pathname.startsWith('/tech172')) return 'Need a little technology boost?';
   if (pathname.startsWith('/contact')) return 'Ready to move your business forward?';
-  if (pathname.startsWith('/work')) return "Want to see what we're building?";
+  if (pathname.startsWith('/work')) return 'Want to discuss a project with the studio?';
   return null;
 }
 

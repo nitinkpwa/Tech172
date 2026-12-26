@@ -13,7 +13,7 @@ export const CONTACT = { whatsapp: '+91 76588 86030', phone: '+91 73408 79571', 
   address: 'Plot No. 337, Industrial Area Phase II, Chandigarh 160002',
   map: 'https://www.google.com/maps/search/?api=1&query=Tech+172+Plot+No.+337+Industrial+Area+Phase+II+Chandigarh+160002' };
 export const SOCIALS = [['Instagram', 'https://www.instagram.com/tech172chd'], ['Facebook', 'https://www.facebook.com/tech172chd'], ['LinkedIn', 'https://www.linkedin.com/company/tech-172/']] as const;
-export const NAV = [['Services', '/services/'], [BRAND, '/tech172/'], ['Intelligence', '/intelligence/'], ['Creative', '/creative/'], ['Work', '/work/'], ['About', '/about/'], ['Contact', '/contact/']] as const;
+export const NAV = [['Services', '/services/'], [BRAND, '/tech172/'], ['Intelligence', '/intelligence/'], ['Creative', '/creative/'], ['About', '/about/'], ['Contact', '/contact/']] as const;
 export type Division = { key: string; href: string; sub: string; label: string; verb: string; intro: string; services: string[] };
 export const DIVISIONS: Division[] = [
   { key: 'tech', href: '/tech172/', sub: '', label: 'Technology & Marketing', verb: 'Build and market', intro: 'Websites, online stores and performance campaigns built to turn attention into enquiries and sales.',
