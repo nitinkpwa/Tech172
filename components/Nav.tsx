@@ -52,7 +52,7 @@ export default function Nav() {
     <header className={`fixed inset-x-0 top-0 z-50 transition ${solid || open ? 'border-b border-line bg-ink/85 backdrop-blur-xl' : ''}`}>
       <div className="wrap flex h-16 items-center justify-between gap-3" style={{ paddingTop: 'env(safe-area-inset-top)' }}>
         <Link href="/" aria-label={`${BRAND} home`} className="relative z-[60] shrink-0">
-          <Logo className="h-7 sm:h-8 lg:h-9" />
+          <Logo />
         </Link>
         <nav className="hidden gap-8 text-[0.82rem] tracking-[0.06em] lg:flex" aria-label="Primary">
           {NAV.map(([l, h]) => (
