@@ -18,7 +18,7 @@ export function sectionLabel(section: string) {
 }
 
 export function instructions(context: CompanionContext, intent: CompanionIntent) {
-  const divisions = DIVISIONS.map(d => `${d.label} (${d.href}): ${d.intro} Services: ${d.services.join(', ')}.`).join('\n');
+  const divisions = DIVISIONS.map(d => `${d.label} (${d.href}): ${d.intro} Services: ${d.services.join(', ')}. Each listed service has its own page under the division or /services/.`).join('\n');
   const packages = PACKAGES.map(p => `${p.name}: ₹${p.price} per month. Includes ${p.items.join(', ')}. Advertising budget is not included.`).join('\n');
   const cue = intent === 'greet'
     ? 'The visitor just opened the chat. Greet them and ask what brought them here. If a service is listed below, you may mention it once, lightly.'

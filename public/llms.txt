@@ -5,9 +5,35 @@
 llms.txt is an informational summary for AI tools. It does not guarantee indexing or ranking.
 
 ## Divisions
-- [TECH172, Technology & Marketing](https://tech172.com/tech172/): website design and development, e-commerce websites, Meta Ads, Google Ads, SEO, social media marketing, performance marketing, lead generation, digital strategy. Includes monthly marketing packages (ad budget excluded).
-- [TECH172 Intelligence, AI & Automation](https://tech172.com/intelligence/): AI sales executives, WhatsApp Business API integration and automation, AI lead qualification, smart CRM systems, lead management, automated follow-ups, workflow automation, custom AI solutions, business intelligence.
-- [TECH172 Creative, Video, Photo & Audio](https://tech172.com/creative/): video production, corporate video shoots, product photography, social media reels, video editing, motion graphics, typography animation, sound design, colour grading, audio production, creative campaigns.
+- [Services directory](https://tech172.com/services/)
+- [TECH172, Technology & Marketing](https://tech172.com/tech172/): website design and development, e-commerce websites, Meta Ads, Google Ads, SEO, digital marketing, social media marketing, performance marketing, lead generation. Includes monthly marketing packages (ad budget excluded).
+- [TECH172 Intelligence, AI & Automation](https://tech172.com/intelligence/): AI sales executives, WhatsApp Business API, WhatsApp automation, AI lead qualification, smart CRM systems, AI chatbots, business process automation.
+- [TECH172 Creative, Video, Photo & Audio](https://tech172.com/creative/): video production, corporate video production, product photography, social media reels, video editing, creative design, audio production.
+
+## Service pages
+- https://tech172.com/services/website-design-development/
+- https://tech172.com/services/ecommerce-development/
+- https://tech172.com/services/meta-ads/
+- https://tech172.com/services/google-ads/
+- https://tech172.com/services/search-engine-optimization/
+- https://tech172.com/services/digital-marketing/
+- https://tech172.com/services/social-media-marketing/
+- https://tech172.com/services/performance-marketing/
+- https://tech172.com/services/lead-generation/
+- https://tech172.com/intelligence/ai-sales-executives/
+- https://tech172.com/intelligence/whatsapp-business-api/
+- https://tech172.com/intelligence/whatsapp-automation/
+- https://tech172.com/intelligence/ai-lead-qualification/
+- https://tech172.com/intelligence/smart-crm-systems/
+- https://tech172.com/intelligence/ai-chatbots/
+- https://tech172.com/intelligence/business-process-automation/
+- https://tech172.com/creative/video-production/
+- https://tech172.com/creative/corporate-video-production/
+- https://tech172.com/creative/product-photography/
+- https://tech172.com/creative/social-media-reels/
+- https://tech172.com/creative/video-editing/
+- https://tech172.com/creative/creative-design/
+- https://tech172.com/creative/audio-production/
 
 ## Industries served
 Pharmaceutical, real estate, hospitality, restaurants and cafes, retail, healthcare, education and other businesses.

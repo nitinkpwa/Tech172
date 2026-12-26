@@ -9,15 +9,15 @@ export const CONTACT = { whatsapp: '+91 76588 86030', phone: '+91 73408 79571', 
   address: 'Plot No. 337, Industrial Area Phase II, Chandigarh 160002',
   map: 'https://www.google.com/maps/search/?api=1&query=Tech172+Plot+No.+337+Industrial+Area+Phase+II+Chandigarh+160002' };
 export const SOCIALS = [['Instagram', 'https://www.instagram.com/tech172chd'], ['Facebook', 'https://www.facebook.com/tech172chd'], ['LinkedIn', 'https://www.linkedin.com/company/tech-172/']] as const;
-export const NAV = [['Tech172', '/tech172/'], ['Intelligence', '/intelligence/'], ['Creative', '/creative/'], ['Work', '/work/'], ['About', '/about/'], ['Contact', '/contact/']] as const;
+export const NAV = [['Services', '/services/'], ['Tech172', '/tech172/'], ['Intelligence', '/intelligence/'], ['Creative', '/creative/'], ['Work', '/work/'], ['About', '/about/'], ['Contact', '/contact/']] as const;
 export type Division = { key: string; href: string; sub: string; label: string; verb: string; intro: string; services: string[] };
 export const DIVISIONS: Division[] = [
   { key: 'tech', href: '/tech172/', sub: '', label: 'Technology & Marketing', verb: 'Build and market', intro: 'Websites, online stores and performance campaigns built to turn attention into enquiries and sales.',
-    services: ['Website Design & Development', 'E-commerce Websites', 'Meta Ads', 'Google Ads', 'Search Engine Optimization', 'Social Media Marketing', 'Performance Marketing', 'Lead Generation', 'Digital Strategy'] },
+    services: ['Website Design & Development', 'E-commerce Websites', 'Meta Ads', 'Google Ads', 'Search Engine Optimization', 'Digital Marketing', 'Social Media Marketing', 'Performance Marketing', 'Lead Generation'] },
   { key: 'ai', href: '/intelligence/', sub: 'INTELLIGENCE', label: 'AI & Automation', verb: 'Automate', intro: 'AI sales executives, WhatsApp automation and smart CRMs that answer, qualify and follow up every lead, day and night.',
-    services: ['AI Sales Executives', 'WhatsApp Business API Integration', 'WhatsApp Automation', 'AI Lead Qualification', 'Smart CRM Systems', 'Lead Management', 'Automated Follow-ups', 'Business Workflow Automation', 'Custom AI Solutions', 'Business Intelligence'] },
+    services: ['AI Sales Executives', 'WhatsApp Business API', 'WhatsApp Automation', 'AI Lead Qualification', 'Smart CRM Systems', 'AI Chatbots', 'Business Process Automation'] },
   { key: 'creative', href: '/creative/', sub: 'CREATIVE', label: 'Video, Photo & Audio', verb: 'Create', intro: 'Video, photography and sound design that make your brand worth stopping the scroll for.',
-    services: ['Professional Video Production', 'Corporate Video Shoots', 'Product Photography', 'Social Media Reels', 'Video Editing', 'Motion Graphics', 'Typography Animation', 'Sound Effects & Sound Design', 'Colour Grading', 'Audio Production', 'Creative Campaigns'] },
+    services: ['Video Production', 'Corporate Video Production', 'Product Photography', 'Social Media Reels', 'Video Editing', 'Creative Design', 'Audio Production'] },
 ];
 const base = ['Professional Video Shoot', 'Video Editing', 'Typography', 'Graphics', 'Sound Effects', 'Colour Grading', 'Meta Ads Management', 'Google Ads Management'];
 export const PACKAGES = [

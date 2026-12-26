@@ -15,5 +15,8 @@ export const siteLd = { '@context': 'https://schema.org', '@graph': [
     telephone: '+917340879571', address: { '@type': 'PostalAddress', streetAddress: 'Plot No. 337, Industrial Area Phase II', addressLocality: 'Chandigarh', postalCode: '160002', addressCountry: 'IN' },
     contactPoint: { '@type': 'ContactPoint', telephone: '+917340879571', contactType: 'customer service' }, sameAs: SOCIALS.map(s => s[1]) },
   { '@type': 'WebSite', '@id': SITE + '/#website', url: SITE + '/', name: 'TECH172', publisher: { '@id': SITE + '/#org' } }] };
-export const serviceLd = (name: string, path: string, desc: string, types: string[]) => ({ '@context': 'https://schema.org', '@type': 'Service', name, url: SITE + path, description: desc,
-  serviceType: types, provider: { '@id': SITE + '/#org' } });
+export const pageLd = (name: string, path: string, desc: string) => ({ '@context': 'https://schema.org', '@type': 'WebPage', name, url: SITE + path, description: desc,
+  isPartOf: { '@id': SITE + '/#website' }, about: { '@id': SITE + '/#org' }, publisher: { '@id': SITE + '/#org' } });
+const TRICITY = ['Chandigarh', 'Mohali', 'Panchkula', 'Zirakpur'].map(name => ({ '@type': 'City', name }));
+export const serviceLd = (name: string, path: string, desc: string, types: string[], local = true) => ({ '@context': 'https://schema.org', '@type': 'Service', name, url: SITE + path, description: desc,
+  serviceType: types, provider: { '@id': SITE + '/#org' }, areaServed: local ? TRICITY : [{ '@type': 'Country', name: 'India' }, ...TRICITY] });

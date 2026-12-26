@@ -2,11 +2,18 @@
 import { useState } from 'react';
 import { AnimatePresence, motion } from 'framer-motion';
 import { ImageIcon, Play } from 'lucide-react';
+import Link from 'next/link';
 import { DIVISIONS, WORK } from '@/lib/data';
+import { SERVICE_HREFS } from '@/lib/services';
 export function ServiceList({ items }: { items: string[] }) {
-  return <ul>{items.map((s, i) => <motion.li key={s} initial={{ opacity: 0, x: -16 }} whileInView={{ opacity: 1, x: 0 }} viewport={{ once: true }} transition={{ delay: i * .04 }}
-    data-service={s} className="group flex items-baseline gap-6 border-b border-line py-4 md:py-5">
-    <span className="min-w-0 font-display text-[clamp(1.4rem,2.8vw,2.45rem)] leading-tight text-paper/90 transition duration-300 group-hover:text-paper">{s}</span></motion.li>)}</ul>;
+  return <ul>{items.map((s, i) => {
+    const href = SERVICE_HREFS[s];
+    const label = <span className="min-w-0 font-display text-[clamp(1.4rem,2.8vw,2.45rem)] leading-tight text-paper/90 transition duration-300 group-hover:text-paper">{s}</span>;
+    return <motion.li key={s} initial={{ opacity: 0, x: -16 }} whileInView={{ opacity: 1, x: 0 }} viewport={{ once: true }} transition={{ delay: i * .04 }}
+      data-service={s} className="group flex items-baseline gap-6 border-b border-line py-4 md:py-5">
+      {href ? <Link href={href} className="min-w-0">{label}</Link> : label}
+    </motion.li>;
+  })}</ul>;
 }
 export function ServiceTabs() {
   const [a, setA] = useState(0);
