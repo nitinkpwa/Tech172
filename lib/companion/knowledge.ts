@@ -5,6 +5,7 @@ const SECTION_LABELS: Record<string, string> = {
   home: 'the opening of the homepage',
   tech: 'technology, websites and performance marketing',
   intelligence: 'AI, WhatsApp automation and CRM',
+  handsoff: 'HandsOff.ai WhatsApp AI CRM',
   creative: 'video, photography and audio',
   work: 'selected work',
   about: 'about Tech 172',
@@ -40,6 +41,7 @@ ${packages}
 Industries: ${INDUSTRIES.join(', ')}.
 Pillars: ${PILLARS.map(([name, line]) => `${name} — ${line}`).join(' ')}
 Public portfolio and case studies are not published on the site. If asked for examples, invite them to WhatsApp for a relevant conversation.
+HandsOff.ai is the WhatsApp AI CRM from Tech 172 Intelligence. Product page: /intelligence/handsoff-ai/. User guide: /downloads/handsoff-user-guide.pdf.
 
 Visitor context, for your awareness only. Never say that you are tracking, watching, or monitoring them:
 - Path: ${context.path || '/'}

@@ -22,6 +22,7 @@ export const TEKO_GREETINGS = [
 ];
 
 export function contextLine(pathname: string) {
+  if (pathname.startsWith('/intelligence/handsoff-ai')) return 'Want a closer look at HandsOff.ai?';
   if (pathname.startsWith('/intelligence')) return 'Shall we explore Intelligence?';
   if (pathname.startsWith('/creative')) return "Want to see what we're building?";
   if (pathname.startsWith('/tech172')) return 'Need a little technology boost?';

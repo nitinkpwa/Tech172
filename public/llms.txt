@@ -8,6 +8,7 @@ llms.txt is an informational summary for AI tools. It does not guarantee indexin
 - [Services directory](https://tech172.com/services/)
 - [Tech 172, Technology & Marketing](https://tech172.com/tech172/): website design and development, e-commerce websites, Meta Ads, Google Ads, SEO, digital marketing, social media marketing, performance marketing, lead generation. Includes monthly marketing packages (ad budget excluded).
 - [Tech 172 Intelligence, AI & Automation](https://tech172.com/intelligence/): AI sales executives, WhatsApp Business API, WhatsApp automation, AI lead qualification, smart CRM systems, AI chatbots, business process automation.
+- [HandsOff.ai](https://tech172.com/intelligence/handsoff-ai/): WhatsApp AI CRM from Tech 172 Intelligence. User guide: https://tech172.com/downloads/handsoff-user-guide.pdf
 - [Tech 172 Creative, Video, Photo & Audio](https://tech172.com/creative/): video production, corporate video production, product photography, social media reels, video editing, creative design, audio production.
 
 ## Service pages
@@ -40,6 +41,7 @@ Pharmaceutical, real estate, hospitality, restaurants and cafes, retail, healthc
 
 ## Pages
 - [Home](https://tech172.com/)
+- [HandsOff.ai](https://tech172.com/intelligence/handsoff-ai/)
 - [About Us](https://tech172.com/about/)
 - [Contact Us](https://tech172.com/contact/): enquiry form, WhatsApp +91 76588 86030, phone +91 73408 79571, Plot No. 337, Industrial Area Phase II, Chandigarh 160002
 - [Privacy Notice](https://tech172.com/privacy/)

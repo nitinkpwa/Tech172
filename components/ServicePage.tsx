@@ -9,6 +9,7 @@ import { BRAND } from '@/lib/brand';
 import { Buttons, Head } from '@/components/ui';
 import { crumbs, pageLd, serviceLd } from '@/lib/seo';
 import { DIVISION_META, getService, type ServicePageData } from '@/lib/services';
+import { HANDSOFF_PATH } from '@/lib/handsoff';
 
 function Hero({ s }: { s: ServicePageData }) {
   const div = DIVISION_META[s.division];
@@ -178,6 +179,17 @@ export default function ServicePage({ s }: { s: ServicePageData }) {
       <Head kicker={`Why ${BRAND}`} title="Why this studio" />
       <BlockGrid items={s.why} cols="md:grid-cols-3" />
     </section>
+
+    {s.division === 'intelligence' && <section className="wrap border-t border-line py-14 sm:py-20">
+      <div className="grid gap-6 border border-line p-5 sm:p-8 md:grid-cols-[1fr_auto] md:items-center">
+        <div>
+          <p className="kicker mb-3">HandsOff.ai</p>
+          <h2 className="font-display text-2xl sm:text-3xl">The WhatsApp AI CRM behind this work</h2>
+          <p className="mt-3 max-w-2xl text-sm leading-relaxed text-mute">Inbox, scoring, reminders and the AI Agent live in HandsOff.ai, the product Tech 172 Intelligence implements for WhatsApp lead operations.</p>
+        </div>
+        <Link href={HANDSOFF_PATH} className="btn btn-ghost w-full md:w-auto">View HandsOff.ai <ArrowUpRight size={16} /></Link>
+      </div>
+    </section>}
 
     <section className="wrap border-t border-line py-14 sm:py-20 md:py-24">
       <Head kicker="Questions" title="Frequently asked questions" />

@@ -6,6 +6,7 @@ import ServiceCta from '@/components/ServiceCta';
 import { Head } from '@/components/ui';
 import { crumbs, meta, pageLd } from '@/lib/seo';
 import { CREATIVE_SERVICES, DIVISION_META, INTELLIGENCE_SERVICES, TECH_SERVICES } from '@/lib/services';
+import { HANDSOFF_PATH } from '@/lib/handsoff';
 
 export const metadata = meta('/services/', 'Services | Tech 172', 'Browse Tech 172 services across technology and marketing, AI automation, and video, photo and audio production.', true);
 
@@ -35,7 +36,13 @@ export default function ServicesDirectory() {
           <Link href={div.href} className="btn btn-ghost w-full sm:mb-12 sm:w-auto">Division overview <ArrowUpRight size={16} /></Link>
         </div>
         <p className="mb-8 max-w-2xl text-sm leading-relaxed text-mute sm:mb-10 sm:text-base">{group.intro}</p>
-        <div className="grid gap-4 md:grid-cols-2">{group.services.map(s => <Link key={s.path} href={s.path} data-service={s.name} className="group border border-line p-5 transition hover:border-paper/30 sm:p-6">
+        <div className="grid gap-4 md:grid-cols-2">{group.key === 'intelligence' && <Link href={HANDSOFF_PATH} data-service="HandsOff.ai" className="group border border-line p-5 transition hover:border-paper/30 sm:p-6 md:col-span-2">
+          <p className="kicker">Product</p>
+          <h2 className="font-display mt-3 text-xl sm:text-2xl md:text-3xl">HandsOff.ai</h2>
+          <p className="mt-3 text-sm leading-relaxed text-mute">WhatsApp AI CRM that captures leads, scores buying intent, automates follow-ups and shows the team who to call next.</p>
+          <span className="mt-5 inline-flex min-h-11 items-center gap-2 text-xs uppercase tracking-[0.16em] text-mute transition group-hover:text-paper">Open product <ArrowUpRight size={14} /></span>
+        </Link>}
+        {group.services.map(s => <Link key={s.path} href={s.path} data-service={s.name} className="group border border-line p-5 transition hover:border-paper/30 sm:p-6">
           <h2 className="font-display text-xl sm:text-2xl md:text-3xl">{s.navLabel}</h2>
           <p className="mt-3 text-sm leading-relaxed text-mute">{s.intro}</p>
           <span className="mt-5 inline-flex min-h-11 items-center gap-2 text-xs uppercase tracking-[0.16em] text-mute transition group-hover:text-paper">Open service <ArrowUpRight size={14} /></span>

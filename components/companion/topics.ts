@@ -71,6 +71,8 @@ const CATALOG: Record<string, Topic> = {
   'whatsapp automation': topic('wa-auto', 'Still handling every lead manually?', 'Replies and follow-ups can run themselves.', 'WhatsApp automation'),
   'ai lead qualification': topic('qualify', 'Want AI to qualify your enquiries?', 'The serious leads rise to the top.', 'AI lead qualification'),
   'smart crm systems': topic('crm', 'Want every lead in one place?', 'A CRM your team will actually use.', 'a smart CRM'),
+  'handsoff.ai': topic('handsoff', 'Want WhatsApp leads on autopilot?', 'HandsOff.ai captures, scores and follows up.', 'HandsOff.ai'),
+  'your whatsapp leads.': topic('handsoff', 'Want WhatsApp leads on autopilot?', 'HandsOff.ai captures, scores and follows up.', 'HandsOff.ai'),
   'lead management': topic('lead-mgmt', 'Want smarter lead management?', 'No more leads left in a chat.', 'lead management'),
   'automated follow-ups': topic('followups', 'Still following up by hand?', 'The next message can send itself.', 'automated follow-ups'),
   'ai chatbots': topic('chatbots', 'Want a WhatsApp assistant that knows the brief?', 'It answers, then hands over.', 'an AI chatbot'),

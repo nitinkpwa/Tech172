@@ -9,6 +9,7 @@ import TrackView from './TrackView';
 import Breadcrumbs from './Breadcrumbs';
 import { crumbs, pageLd, serviceLd } from '@/lib/seo';
 import { DIVISION_META, servicesByDivision, type DivisionKey } from '@/lib/services';
+import { HANDSOFF_PATH } from '@/lib/handsoff';
 
 const steps = [['Discover', 'We learn your business, customers and goals.'], ['Plan', 'We map the strategy, channels and deliverables.'], ['Build', 'We design, produce and launch.'], ['Grow', 'We measure, refine and scale what works.']];
 
@@ -43,6 +44,16 @@ export default function DivisionPage({ d, children }: { d: Division; children?: 
         <Buttons msg={`Hi ${BRAND}, I'd like to know more about ${d.label}.`} />
       </div>
     </section>
+    {divisionKey === 'intelligence' && <section className="wrap pb-4 sm:pb-6">
+      <div className="grid gap-8 border border-line bg-coal/70 p-6 sm:p-10 lg:grid-cols-[1.2fr_0.8fr] lg:items-center">
+        <div>
+          <p className="kicker mb-3">Product</p>
+          <h2 className="font-display type-section">HandsOff.ai</h2>
+          <p className="mt-4 max-w-xl text-sm leading-relaxed text-mute sm:text-base">The WhatsApp AI CRM from {name}. Capture every lead, score buying intent, automate follow-ups and give the sales team a prioritised pipeline.</p>
+        </div>
+        <Link href={HANDSOFF_PATH} className="btn btn-acid w-full lg:w-auto">Open HandsOff.ai <ArrowUpRight size={16} /></Link>
+      </div>
+    </section>}
     <section data-companion={zone} className="wrap py-14 sm:py-20">
       <Head kicker="What we do" title={d.verb} />
       <p className="mb-8 max-w-2xl text-sm leading-relaxed text-mute sm:mb-10 sm:text-base">Each service below has its own page, with the problems it solves, the deliverables and a WhatsApp enquiry written for that work.</p>

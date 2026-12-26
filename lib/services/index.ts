@@ -37,7 +37,7 @@ export const SERVICE_HREFS: Record<string, string> = {
 
 export const FOOTER_SERVICES = {
   tech: TECH_SERVICES.map(s => ({ label: s.navLabel, href: s.path })),
-  intelligence: INTELLIGENCE_SERVICES.map(s => ({ label: s.navLabel, href: s.path })),
+  intelligence: [{ label: 'HandsOff.ai', href: '/intelligence/handsoff-ai/' }, ...INTELLIGENCE_SERVICES.map(s => ({ label: s.navLabel, href: s.path }))],
   creative: CREATIVE_SERVICES.map(s => ({ label: s.navLabel, href: s.path })),
 };
 
