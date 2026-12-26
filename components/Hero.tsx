@@ -1,6 +1,7 @@
 'use client';
 import { motion } from 'framer-motion';
 import { ArrowDown } from 'lucide-react';
+import { BRAND } from '@/lib/brand';
 import { wa } from '@/lib/data';
 const ease = [.22, 1, .36, 1] as const;
 const lines = [
@@ -29,7 +30,7 @@ export default function Hero() {
           <p className="mt-6 max-w-md text-base leading-relaxed text-mute sm:mt-8 sm:text-lg md:mt-10">Technology, intelligence and creativity working together to move businesses forward.</p>
           <div className="mt-7 flex w-full max-w-md flex-col gap-3 sm:mt-8 sm:max-w-none sm:flex-row sm:flex-wrap sm:gap-4">
             <a href="#ecosystem" className="btn btn-acid w-full sm:w-auto">Explore Our Universe <ArrowDown size={18} /></a>
-            <a href={wa('Hi TECH172, I would like to discuss a project.')} target="_blank" rel="noopener noreferrer" className="btn btn-ghost w-full sm:w-auto">Let&apos;s Talk</a>
+            <a href={wa(`Hi ${BRAND}, I would like to discuss a project.`)} target="_blank" rel="noopener noreferrer" className="btn btn-ghost w-full sm:w-auto">Let&apos;s Talk</a>
           </div>
         </motion.div>
       </div>

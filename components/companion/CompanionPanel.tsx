@@ -30,14 +30,14 @@ export default function CompanionPanel({
   if (mode === 'min') {
     return <div className="pointer-events-auto border border-white/15 bg-ink/85 p-3 text-paper shadow-[0_12px_40px_rgba(0,0,0,.35)] backdrop-blur-md">
       <div className="flex items-center gap-2">
-        <button type="button" onClick={onExpand} className="min-w-0 flex-1 truncate text-left text-sm text-paper/90">{last?.content || 'Tech172 companion'}</button>
+        <button type="button" onClick={onExpand} className="min-w-0 flex-1 truncate text-left text-sm text-paper/90">{last?.content || 'Tech 172 companion'}</button>
         <button type="button" onClick={onExpand} className="px-2 py-1 text-[0.68rem] uppercase tracking-[0.14em] text-mute hover:text-paper">Open</button>
         <button type="button" onClick={onClose} aria-label="Close conversation" className="px-1 text-mute hover:text-paper"><X size={14} /></button>
       </div>
     </div>;
   }
 
-  return <div className="pointer-events-auto flex max-h-[min(24rem,52dvh)] flex-col border border-white/15 bg-ink/85 text-paper shadow-[0_16px_48px_rgba(0,0,0,.4)] backdrop-blur-md" role="dialog" aria-label="Tech172 Space Companion">
+  return <div className="pointer-events-auto flex max-h-[min(24rem,52dvh)] flex-col border border-white/15 bg-ink/85 text-paper shadow-[0_16px_48px_rgba(0,0,0,.4)] backdrop-blur-md" role="dialog" aria-label="Tech 172 Space Companion">
     <div className="flex items-center justify-between gap-3 border-b border-white/10 px-3 py-2">
       <p className="text-[0.68rem] uppercase tracking-[0.16em] text-mute">Companion</p>
       <div className="flex items-center">
@@ -58,7 +58,7 @@ export default function CompanionPanel({
         <button type="submit" disabled={busy || !draft.trim()} aria-label="Send" className="grid h-9 w-9 shrink-0 place-items-center bg-paper text-ink disabled:opacity-40"><Send size={15} /></button>
       </div>
       <div className="mt-2 flex flex-wrap items-center gap-2">
-        <a href={whatsappHref} target="_blank" rel="noopener noreferrer" className={`btn !px-3 !py-2 ${offerWhatsapp ? 'btn-acid' : 'btn-ghost'}`}><MessageCircle size={14} /> Talk to Tech172</a>
+        <a href={whatsappHref} target="_blank" rel="noopener noreferrer" className={`btn !px-3 !py-2 ${offerWhatsapp ? 'btn-acid' : 'btn-ghost'}`}><MessageCircle size={14} /> Talk to Tech 172</a>
         <button type="button" onClick={onAudio} disabled={!canTalk} aria-pressed={audio === 'on'} className="inline-flex items-center gap-1.5 border border-white/20 px-2.5 py-2 text-[0.68rem] uppercase tracking-[0.14em] text-paper disabled:opacity-40">
           {audio === 'on' ? <Volume2 size={13} /> : <VolumeX size={13} />}
           {!canTalk ? 'No voice' : audio === 'off' ? 'Enable audio' : audio === 'on' ? 'Mute' : 'Unmute'}

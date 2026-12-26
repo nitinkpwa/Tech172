@@ -3,6 +3,7 @@ import Link from 'next/link';
 import { usePathname } from 'next/navigation';
 import { useEffect, useId, useRef, useState } from 'react';
 import { ChevronDown, Menu, X } from 'lucide-react';
+import { BRAND, BRAND_CREATIVE, BRAND_INTELLIGENCE } from '@/lib/brand';
 import { NAV, wa } from '@/lib/data';
 import { FOOTER_SERVICES } from '@/lib/services';
 import { Logo } from './ui';
@@ -10,9 +11,9 @@ import { Logo } from './ui';
 const norm = (s: string) => s.replace(/\/$/, '');
 
 const MENU_GROUPS = [
-  { title: 'TECH172', href: '/tech172/', items: FOOTER_SERVICES.tech },
-  { title: 'TECH172 Intelligence', href: '/intelligence/', items: FOOTER_SERVICES.intelligence },
-  { title: 'TECH172 Creative', href: '/creative/', items: FOOTER_SERVICES.creative },
+  { title: BRAND, href: '/tech172/', items: FOOTER_SERVICES.tech },
+  { title: BRAND_INTELLIGENCE, href: '/intelligence/', items: FOOTER_SERVICES.intelligence },
+  { title: BRAND_CREATIVE, href: '/creative/', items: FOOTER_SERVICES.creative },
 ] as const;
 
 export default function Nav() {
@@ -50,7 +51,7 @@ export default function Nav() {
   return (
     <header className={`fixed inset-x-0 top-0 z-50 transition ${solid || open ? 'border-b border-line bg-ink/85 backdrop-blur-xl' : ''}`}>
       <div className="wrap flex h-16 items-center justify-between gap-3" style={{ paddingTop: 'env(safe-area-inset-top)' }}>
-        <Link href="/" aria-label="TECH172 home" className="relative z-[60] shrink-0">
+        <Link href="/" aria-label={`${BRAND} home`} className="relative z-[60] shrink-0">
           <Logo className="h-7 sm:h-8 lg:h-9" />
         </Link>
         <nav className="hidden gap-8 text-[0.82rem] tracking-[0.06em] lg:flex" aria-label="Primary">
@@ -59,7 +60,7 @@ export default function Nav() {
           ))}
         </nav>
         <a
-          href={wa('Hi TECH172, I would like to discuss a project.')}
+          href={wa(`Hi ${BRAND}, I would like to discuss a project.`)}
           target="_blank"
           rel="noopener noreferrer"
           className="btn btn-acid !hidden !py-2.5 lg:!inline-flex"
@@ -128,7 +129,7 @@ export default function Nav() {
               ))}
 
               <a
-                href={wa('Hi TECH172!')}
+                href={wa(`Hi ${BRAND}!`)}
                 target="_blank"
                 rel="noopener noreferrer"
                 className="btn btn-acid mt-8 w-full justify-center"

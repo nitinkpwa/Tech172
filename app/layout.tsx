@@ -7,6 +7,7 @@ import SpaceCompanion from '@/components/SpaceCompanion';
 import WhatsAppButton from '@/components/WhatsAppButton';
 import Tracking from '@/components/Tracking';
 import JsonLd from '@/components/JsonLd';
+import { BRAND, BRAND_ALT, BRAND_TAGLINE } from '@/lib/brand';
 import { SITE, meta, siteLd } from '@/lib/seo';
 import './globals.css';
 
@@ -23,12 +24,12 @@ const sans = Manrope({
   display: 'swap',
 });
 
-const DESC = 'TECH172 combines technology, digital marketing, AI automation and creative production in one growth ecosystem.';
+const DESC = `${BRAND} combines technology, digital marketing, AI automation and creative production in one growth ecosystem.`;
 export const metadata: Metadata = {
-  ...meta('/', 'TECH172 | Create. Market. Automate. Grow.', DESC, true),
+  ...meta('/', `${BRAND} | ${BRAND_TAGLINE}`, DESC, true),
   metadataBase: new URL(SITE),
-  title: { default: 'TECH172 | Create. Market. Automate. Grow.', template: '%s | TECH172' },
-  keywords: ['TECH172', 'digital marketing', 'website development', 'AI automation', 'WhatsApp automation', 'video production', 'Meta Ads', 'Google Ads', 'SEO'],
+  title: { default: `${BRAND} | ${BRAND_TAGLINE}`, template: `%s | ${BRAND}` },
+  keywords: [BRAND, BRAND_ALT, 'digital marketing', 'website development', 'AI automation', 'WhatsApp automation', 'video production', 'Meta Ads', 'Google Ads', 'SEO'],
   robots: { index: true, follow: true },
 };
 export default function RootLayout({ children }: { children: React.ReactNode }) {

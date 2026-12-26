@@ -1,13 +1,14 @@
 'use client';
 import Link from 'next/link';
+import { BRAND, BRAND_CREATIVE, BRAND_INTELLIGENCE } from '@/lib/brand';
 import { CONTACT, SOCIALS, WA } from '@/lib/data';
 import { FOOTER_SERVICES } from '@/lib/services';
 import { Logo } from './ui';
 
 const columns = [
-  { title: 'TECH172', href: '/tech172/', items: FOOTER_SERVICES.tech },
-  { title: 'TECH172 INTELLIGENCE', href: '/intelligence/', items: FOOTER_SERVICES.intelligence },
-  { title: 'TECH172 CREATIVE', href: '/creative/', items: FOOTER_SERVICES.creative },
+  { title: BRAND, href: '/tech172/', items: FOOTER_SERVICES.tech },
+  { title: BRAND_INTELLIGENCE, href: '/intelligence/', items: FOOTER_SERVICES.intelligence },
+  { title: BRAND_CREATIVE, href: '/creative/', items: FOOTER_SERVICES.creative },
 ];
 
 const company = [
@@ -56,7 +57,7 @@ export default function Footer() {
     </div>
     <div className="wrap mt-12 border-t border-line pt-8 lg:mt-20">
       <div className="flex flex-col items-start gap-5 text-sm text-mute lg:flex-row lg:items-center lg:justify-between lg:gap-8">
-        <p className="shrink-0">© {new Date().getFullYear()} TECH172. All rights reserved.</p>
+        <p className="shrink-0">© {new Date().getFullYear()} {BRAND}. All rights reserved.</p>
         <nav className="flex flex-col gap-1 lg:flex-row lg:flex-wrap lg:items-center lg:justify-center lg:gap-0" aria-label="Footer">
           {company.map(([l, h], i) => <span key={h} className="inline-flex items-center">
             {i > 0 && <span className="mx-3 hidden text-white/25 lg:inline" aria-hidden="true">|</span>}

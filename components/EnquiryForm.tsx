@@ -3,6 +3,7 @@ import { useState } from 'react';
 import { Send } from 'lucide-react';
 import { makeRef } from '@/lib/attribution';
 import { saveEnquiry, trackLead } from '@/lib/track';
+import { BRAND } from '@/lib/brand';
 import { DIVISIONS, INDUSTRIES, wa } from '@/lib/data';
 const input = 'w-full min-h-11 border-b border-line bg-transparent py-3 text-base text-paper outline-none transition focus:border-paper placeholder:text-mute/70';
 export default function EnquiryForm() {
@@ -12,7 +13,7 @@ export default function EnquiryForm() {
     // Lead fires here: the form has passed validation and is being handed to WhatsApp. No name/phone/message is sent to Meta.
     const leadId = trackLead({ content_name: 'Enquiry form', content_category: g('division'), industry: g('industry') });
     const ref = leadId ? makeRef() : ''; // reference exists only when tracking is allowed; it links this enquiry to the visit
-    const msg = `New enquiry for TECH172\nName: ${g('name')}\nBusiness: ${g('business')}\nPhone: ${g('phone')}\nIndustry: ${g('industry')}\nDivision: ${g('division')}\nMessage: ${g('message')}` + (ref ? `\nRef: ${ref}` : '');
+    const msg = `New enquiry for ${BRAND}\nName: ${g('name')}\nBusiness: ${g('business')}\nPhone: ${g('phone')}\nIndustry: ${g('industry')}\nDivision: ${g('division')}\nMessage: ${g('message')}` + (ref ? `\nRef: ${ref}` : '');
     window.open(wa(msg), '_blank', 'noopener'); setSent(true);
     if (ref) void saveEnquiry(ref, leadId);
   }

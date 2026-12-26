@@ -1,14 +1,14 @@
-# TECH172
+# Tech 172
 
-> TECH172 (Create. Market. Automate. Grow.) is one ecosystem for technology, digital marketing, AI automation and creative production, based in Chandigarh, India.
+> Tech 172 (Create. Market. Automate. Grow.) is one ecosystem for technology, digital marketing, AI automation and creative production, based in Chandigarh, India. Registered enterprise name: TECH 172. Official domain: https://tech172.com
 
 llms.txt is an informational summary for AI tools. It does not guarantee indexing or ranking.
 
 ## Divisions
 - [Services directory](https://tech172.com/services/)
-- [TECH172, Technology & Marketing](https://tech172.com/tech172/): website design and development, e-commerce websites, Meta Ads, Google Ads, SEO, digital marketing, social media marketing, performance marketing, lead generation. Includes monthly marketing packages (ad budget excluded).
-- [TECH172 Intelligence, AI & Automation](https://tech172.com/intelligence/): AI sales executives, WhatsApp Business API, WhatsApp automation, AI lead qualification, smart CRM systems, AI chatbots, business process automation.
-- [TECH172 Creative, Video, Photo & Audio](https://tech172.com/creative/): video production, corporate video production, product photography, social media reels, video editing, creative design, audio production.
+- [Tech 172, Technology & Marketing](https://tech172.com/tech172/): website design and development, e-commerce websites, Meta Ads, Google Ads, SEO, digital marketing, social media marketing, performance marketing, lead generation. Includes monthly marketing packages (ad budget excluded).
+- [Tech 172 Intelligence, AI & Automation](https://tech172.com/intelligence/): AI sales executives, WhatsApp Business API, WhatsApp automation, AI lead qualification, smart CRM systems, AI chatbots, business process automation.
+- [Tech 172 Creative, Video, Photo & Audio](https://tech172.com/creative/): video production, corporate video production, product photography, social media reels, video editing, creative design, audio production.
 
 ## Service pages
 - https://tech172.com/services/website-design-development/

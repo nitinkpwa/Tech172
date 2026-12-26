@@ -1,12 +1,13 @@
 import Link from 'next/link';
 import { ArrowUpRight, MessageCircle } from 'lucide-react';
+import { BRAND } from '@/lib/brand';
 import { wa } from '@/lib/data';
 // eslint-disable-next-line @next/next/no-img-element
-export const Logo = ({ className = 'h-9' }: { className?: string }) => <img src="/logo-white.png" alt="TECH172" width={1344} height={396} className={`w-auto ${className}`} />;
+export const Logo = ({ className = 'h-9' }: { className?: string }) => <img src="/logo-white.png" alt={BRAND} width={1344} height={396} className={`w-auto ${className}`} />;
 export function Head({ kicker, title }: { kicker: string; title: React.ReactNode }) {
   return <div className="mb-8 sm:mb-12 md:mb-16"><p className="kicker mb-3 sm:mb-4">{kicker}</p><h2 className="font-display type-section">{title}</h2></div>;
 }
-export function Buttons({ msg = 'Hi TECH172, I would like to discuss a project.' }: { msg?: string }) {
+export function Buttons({ msg = `Hi ${BRAND}, I would like to discuss a project.` }: { msg?: string }) {
   return <div className="flex w-full max-w-xl flex-col gap-3 sm:w-auto sm:flex-row sm:flex-wrap sm:gap-4">
     <Link href="/contact/" className="btn btn-acid w-full sm:w-auto">Start a Project <ArrowUpRight size={18} /></Link>
     <a href={wa(msg)} target="_blank" rel="noopener noreferrer" className="btn btn-ghost w-full sm:w-auto"><MessageCircle size={18} /> WhatsApp Us</a></div>;

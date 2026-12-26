@@ -9,7 +9,7 @@ export function whatsappDraft(context: CompanionContext, messages: ChatMessage[]
   const last = [...messages].reverse().find(m => m.role === 'user')?.content.replace(/\s+/g, ' ').trim().slice(0, 160);
   const topic = (context.service || context.section || 'the site').replace(/\s+/g, ' ').trim();
   const detail = last ? ` I was asking about: ${last}` : '';
-  return `Hi Tech172, I was on your website looking at ${topic}.${detail} I'd like to talk.`.slice(0, 300);
+  return `Hi Tech 172, I was on your website looking at ${topic}.${detail} I'd like to talk.`.slice(0, 300);
 }
 
 function reply(text: string, mood: Mood, offer: boolean, context: CompanionContext, messages: ChatMessage[]): CompanionReply {
@@ -36,7 +36,7 @@ export function fallbackReply(input: {
   }
   if (intent === 'greet') {
     const where = service ? ` I see you're around ${service}.` : '';
-    return reply(`Hey! Welcome aboard. I'm your Tech172 companion.${where} What brings you into our universe today?`, 'happy', false, context, messages);
+    return reply(`Hey! Welcome aboard. I'm your Tech 172 companion.${where} What brings you into our universe today?`, 'happy', false, context, messages);
   }
   if (intent === 'observe') {
     const name = service || 'this';
@@ -65,10 +65,10 @@ export function fallbackReply(input: {
     return reply(`The monthly retainers are ${prices}. Advertising budget sits outside those fees. Want me to point you to the one that fits, or would you rather talk it through with the team?`, 'talking', true, context, messages);
   }
   if (offer) {
-    return reply('I can keep helping here, and if you want a person, the Talk to Tech172 button opens WhatsApp with the team. What should I mention to them?', 'happy', true, context, messages);
+    return reply('I can keep helping here, and if you want a person, the Talk to Tech 172 button opens WhatsApp with the team. What should I mention to them?', 'happy', true, context, messages);
   }
   if (service) {
-    return reply(`You're around ${service}. I can explain how Tech172 approaches it, or help you decide if it is the right piece. What are you hoping it will do for the business?`, 'curious', false, context, messages);
+    return reply(`You're around ${service}. I can explain how Tech 172 approaches it, or help you decide if it is the right piece. What are you hoping it will do for the business?`, 'curious', false, context, messages);
   }
   return reply('Tell me a little about the business and what you want to change — more enquiries, a site, creative, or the follow-up after someone messages you. Which of those is loudest right now?', 'curious', false, context, messages);
 }

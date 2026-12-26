@@ -169,7 +169,7 @@ function Login({onSuccess,dark,onToggle}){
             <LogoMark size={48}/>
             <div>
               <Wordmark/>
-              <div style={{fontSize:11,color:"var(--txt3)",marginTop:4,letterSpacing:".08em",textTransform:"uppercase"}}>TECH172 Intelligence</div>
+              <div style={{fontSize:11,color:"var(--txt3)",marginTop:4,letterSpacing:".08em",textTransform:"uppercase"}}>Tech 172 Intelligence</div>
             </div>
           </div>
           <div className="ho-login-kicker">Lead operations platform</div>
@@ -181,7 +181,7 @@ function Login({onSuccess,dark,onToggle}){
             <div className="ho-login-point"><div><strong>Qualified pipeline</strong><span>See hot, warm, and cold demand clearly before your team spends time.</span></div></div>
           </div>
         </div>
-        <div className="ho-login-parent">A TECH172 Intelligence product</div>
+        <div className="ho-login-parent">A Tech 172 Intelligence product</div>
       </section>
       <section className="ho-login-panel">
         <div className="ho-login-card fadeUp">
@@ -1179,7 +1179,7 @@ function MacDock({nav, page, setPage, totalUnread, hotC, warmC, conts, dark, onT
         <LogoMark size={36}/>
         <div>
           <Wordmark compact/>
-          <small>TECH172 Intelligence</small>
+          <small>Tech 172 Intelligence</small>
         </div>
       </div>
       <nav className="ho-nav">

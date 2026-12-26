@@ -1,15 +1,19 @@
+import { BRAND } from './brand';
+
+export { BRAND, BRAND_ALT, BRAND_CREATIVE, BRAND_INTELLIGENCE, BRAND_TAGLINE, LEGAL_NAME, divisionBrandName } from './brand';
+
 export const WA = 'https://wa.me/917658886030';
 export const wa = (t: string) => `${WA}?text=${encodeURIComponent(t)}`;
-export const WA_FAB_MESSAGE = 'Hi TECH172! I would like to know more about your services.';
-export const WA_TEKO_MESSAGE = "Hi TECH172! TEKO brought me here. I'd like to know more about your services.";
+export const WA_FAB_MESSAGE = `Hi ${BRAND}! I would like to know more about your services.`;
+export const WA_TEKO_MESSAGE = `Hi ${BRAND}! TEKO brought me here. I'd like to know more about your services.`;
 export const WA_FAB_HREF = wa(WA_FAB_MESSAGE);
 export const WA_TEKO_HREF = wa(WA_TEKO_MESSAGE);
 // Replace placeholders with real details when available
 export const CONTACT = { whatsapp: '+91 76588 86030', phone: '+91 73408 79571', tel: 'tel:+917340879571',
   address: 'Plot No. 337, Industrial Area Phase II, Chandigarh 160002',
-  map: 'https://www.google.com/maps/search/?api=1&query=Tech172+Plot+No.+337+Industrial+Area+Phase+II+Chandigarh+160002' };
+  map: 'https://www.google.com/maps/search/?api=1&query=Tech+172+Plot+No.+337+Industrial+Area+Phase+II+Chandigarh+160002' };
 export const SOCIALS = [['Instagram', 'https://www.instagram.com/tech172chd'], ['Facebook', 'https://www.facebook.com/tech172chd'], ['LinkedIn', 'https://www.linkedin.com/company/tech-172/']] as const;
-export const NAV = [['Services', '/services/'], ['Tech172', '/tech172/'], ['Intelligence', '/intelligence/'], ['Creative', '/creative/'], ['Work', '/work/'], ['About', '/about/'], ['Contact', '/contact/']] as const;
+export const NAV = [['Services', '/services/'], [BRAND, '/tech172/'], ['Intelligence', '/intelligence/'], ['Creative', '/creative/'], ['Work', '/work/'], ['About', '/about/'], ['Contact', '/contact/']] as const;
 export type Division = { key: string; href: string; sub: string; label: string; verb: string; intro: string; services: string[] };
 export const DIVISIONS: Division[] = [
   { key: 'tech', href: '/tech172/', sub: '', label: 'Technology & Marketing', verb: 'Build and market', intro: 'Websites, online stores and performance campaigns built to turn attention into enquiries and sales.',

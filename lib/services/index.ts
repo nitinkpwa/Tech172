@@ -1,3 +1,4 @@
+import { BRAND, BRAND_CREATIVE, BRAND_INTELLIGENCE } from '@/lib/brand';
 import { CREATIVE_SERVICES } from './creative';
 import { INTELLIGENCE_SERVICES } from './intelligence';
 import { TECH_SERVICES } from './tech';
@@ -9,9 +10,9 @@ export { CREATIVE_SERVICES, INTELLIGENCE_SERVICES, TECH_SERVICES };
 export const ALL_SERVICES: ServicePageData[] = [...TECH_SERVICES, ...INTELLIGENCE_SERVICES, ...CREATIVE_SERVICES];
 
 export const DIVISION_META: Record<DivisionKey, { name: string; href: string; label: string; companion: string }> = {
-  tech: { name: 'TECH172', href: '/tech172/', label: 'Technology & Marketing', companion: 'tech' },
-  intelligence: { name: 'TECH172 Intelligence', href: '/intelligence/', label: 'AI & Automation', companion: 'intelligence' },
-  creative: { name: 'TECH172 Creative', href: '/creative/', label: 'Video, Photo & Audio', companion: 'creative' },
+  tech: { name: BRAND, href: '/tech172/', label: 'Technology & Marketing', companion: 'tech' },
+  intelligence: { name: BRAND_INTELLIGENCE, href: '/intelligence/', label: 'AI & Automation', companion: 'intelligence' },
+  creative: { name: BRAND_CREATIVE, href: '/creative/', label: 'Video, Photo & Audio', companion: 'creative' },
 };
 
 export function servicesByDivision(division: DivisionKey) {

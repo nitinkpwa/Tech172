@@ -5,6 +5,7 @@ import FaqList from '@/components/FaqList';
 import JsonLd from '@/components/JsonLd';
 import ServiceCta from '@/components/ServiceCta';
 import TrackView from '@/components/TrackView';
+import { BRAND } from '@/lib/brand';
 import { Buttons, Head } from '@/components/ui';
 import { crumbs, pageLd, serviceLd } from '@/lib/seo';
 import { DIVISION_META, getService, type ServicePageData } from '@/lib/services';
@@ -174,7 +175,7 @@ export default function ServicePage({ s }: { s: ServicePageData }) {
     </section>
 
     <section className="wrap border-t border-line py-14 sm:py-20 md:py-24">
-      <Head kicker="Why TECH172" title="Why this studio" />
+      <Head kicker={`Why ${BRAND}`} title="Why this studio" />
       <BlockGrid items={s.why} cols="md:grid-cols-3" />
     </section>
 
@@ -198,6 +199,6 @@ export default function ServicePage({ s }: { s: ServicePageData }) {
       </Link>)}</div>
     </section>
 
-    <ServiceCta message={s.waMessage} heading="READY TO TALK" outline="ABOUT THIS WORK?" text={`Send a WhatsApp message about ${s.name}. The studio will reply from the verified TECH172 number.`} />
+    <ServiceCta message={s.waMessage} heading="READY TO TALK" outline="ABOUT THIS WORK?" text={`Send a WhatsApp message about ${s.name}. The studio will reply from the verified ${BRAND} number.`} />
   </>;
 }

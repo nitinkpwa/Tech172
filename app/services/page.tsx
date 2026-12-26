@@ -7,7 +7,7 @@ import { Head } from '@/components/ui';
 import { crumbs, meta, pageLd } from '@/lib/seo';
 import { CREATIVE_SERVICES, DIVISION_META, INTELLIGENCE_SERVICES, TECH_SERVICES } from '@/lib/services';
 
-export const metadata = meta('/services/', 'Services | TECH172', 'Browse TECH172 services across technology and marketing, AI automation, and video, photo and audio production.', true);
+export const metadata = meta('/services/', 'Services | Tech 172', 'Browse Tech 172 services across technology and marketing, AI automation, and video, photo and audio production.', true);
 
 const groups = [
   { key: 'tech' as const, services: TECH_SERVICES, intro: 'Websites, stores, search and paid campaigns for businesses that need enquiries, not just activity.' },
@@ -17,14 +17,14 @@ const groups = [
 
 export default function ServicesDirectory() {
   return <>
-    <JsonLd data={[pageLd('TECH172 Services', '/services/', 'A directory of TECH172 technology, intelligence and creative services.'), crumbs(['Services', '/services/'])]} />
+    <JsonLd data={[pageLd('Tech 172 Services', '/services/', 'A directory of Tech 172 technology, intelligence and creative services.'), crumbs(['Services', '/services/'])]} />
     <section className="relative overflow-hidden pb-12 pt-28 sm:pb-16 sm:pt-36">
       <div className="grid-bg absolute inset-0" />
       <div className="wrap relative min-w-0">
         <Breadcrumbs items={[['Services', '/services/']]} />
         <p className="kicker mb-5 sm:mb-6">Service directory</p>
         <h1 className="font-display type-display">EVERY SERVICE,<br /><span className="outline-text">ONE STUDIO.</span></h1>
-        <p className="mt-6 max-w-2xl text-base leading-relaxed text-mute sm:mt-10 sm:text-lg">TECH172 is organised as three divisions. Use this directory to open a dedicated page for the work you need, or start from a division overview.</p>
+        <p className="mt-6 max-w-2xl text-base leading-relaxed text-mute sm:mt-10 sm:text-lg">Tech 172 is organised as three divisions. Use this directory to open a dedicated page for the work you need, or start from a division overview.</p>
       </div>
     </section>
     {groups.map(group => {
@@ -42,6 +42,6 @@ export default function ServicesDirectory() {
         </Link>)}</div>
       </section>;
     })}
-    <ServiceCta message="Hi TECH172, I would like to know more about your services." heading="NOT SURE" outline="WHERE TO START?" />
+    <ServiceCta message="Hi Tech 172, I would like to know more about your services." heading="NOT SURE" outline="WHERE TO START?" />
   </>;
 }

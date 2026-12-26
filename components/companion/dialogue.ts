@@ -1,10 +1,12 @@
+import { BRAND } from '@/lib/brand';
+
 export const TEKO_LINES = [
-  'Hey! Welcome to TECH172.',
+  `Hey! Welcome to ${BRAND}.`,
   'Exploring our universe?',
   'Need a little technology boost?',
   "I've got AI working behind the scenes!",
   "Want to see what we're building?",
-  'TECH172 has three divisions. Pretty cool, right?',
+  `${BRAND} has three divisions. Pretty cool, right?`,
   'Shall we explore Intelligence?',
   'Looking for something? I can help.',
   'Houston, we have a business opportunity!',
@@ -14,9 +16,9 @@ export const TEKO_LINES = [
 ];
 
 export const TEKO_GREETINGS = [
-  'Hey! Welcome to TECH172.',
+  `Hey! Welcome to ${BRAND}.`,
   'Good to see you. Want a quick tour?',
-  'Hi, I am TEKO. Ask me anything about TECH172.',
+  `Hi, I am TEKO. Ask me anything about ${BRAND}.`,
 ];
 
 export function contextLine(pathname: string) {

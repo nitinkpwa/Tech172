@@ -1,4 +1,5 @@
 import { Check, Info } from 'lucide-react';
+import { BRAND } from '@/lib/brand';
 import { PACKAGES, wa } from '@/lib/data';
 import { Head } from './ui';
 export default function Packages() {
@@ -11,6 +12,6 @@ export default function Packages() {
       <p className="mt-5 font-display text-3xl sm:mt-6 sm:text-4xl">₹{p.price}<span className="font-sans text-base font-normal text-mute"> / month</span></p>
       <p className="mt-2 text-xs text-mute">Monthly retainer. Ad budget not included.</p>
       <ul className="my-6 flex-1 space-y-3 text-sm sm:my-8">{p.items.map(i => <li key={i} className="flex gap-3"><Check size={16} className="mt-0.5 shrink-0 text-acid" />{i}</li>)}</ul>
-      <a href={wa(`Hi TECH172, I'm interested in the ${p.name} package (₹${p.price}/month).`)} target="_blank" rel="noopener noreferrer" className={`btn w-full justify-center ${p.featured ? 'btn-acid' : 'btn-ghost'}`}>Enquire on WhatsApp</a>
+      <a href={wa(`Hi ${BRAND}, I'm interested in the ${p.name} package (₹${p.price}/month).`)} target="_blank" rel="noopener noreferrer" className={`btn w-full justify-center ${p.featured ? 'btn-acid' : 'btn-ghost'}`}>Enquire on WhatsApp</a>
     </div>)}</div></section>;
 }

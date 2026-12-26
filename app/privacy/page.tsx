@@ -2,7 +2,7 @@ import { PageHero } from '@/components/ui';
 import JsonLd from '@/components/JsonLd';
 import { CONTACT } from '@/lib/data';
 import { crumbs, meta } from '@/lib/seo';
-export const metadata = meta('/privacy/', 'Privacy Notice', 'How TECH172 uses analytics and advertising cookies, and how enquiries are handled.');
+export const metadata = meta('/privacy/', 'Privacy Notice', 'How Tech 172 uses analytics and advertising cookies, and how enquiries are handled.');
 export default function Privacy() {
   return <><JsonLd data={crumbs(['Privacy Notice', '/privacy/'])} /><PageHero kicker="Privacy" title={<>PRIVACY<br />NOTICE</>} text="What this website collects and why." />
     <section className="wrap max-w-3xl space-y-5 pb-20 text-sm leading-relaxed text-mute sm:space-y-6 sm:pb-28 sm:text-base">

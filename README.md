@@ -1,4 +1,4 @@
-# TECH172 website
+# Tech 172 website
 Next.js 14 (App Router) + TypeScript + Tailwind + Framer Motion, static export.
 - `npm install` then `npm run dev`
 - `npm run build` outputs static site to `out/`

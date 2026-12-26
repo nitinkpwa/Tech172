@@ -1,5 +1,6 @@
 import Link from 'next/link';
 import { ArrowUpRight } from 'lucide-react';
+import { BRAND, divisionBrandFromServiceKey } from '@/lib/brand';
 import { Division } from '@/lib/data';
 import { Buttons, Head } from './ui';
 import ServiceCta from './ServiceCta';
@@ -20,7 +21,8 @@ const extras: Record<string, string[]> = {
 export default function DivisionPage({ d, children }: { d: Division; children?: React.ReactNode }) {
   const zone = d.key === 'ai' ? 'intelligence' : d.key;
   const divisionKey: DivisionKey = d.key === 'ai' ? 'intelligence' : d.key === 'creative' ? 'creative' : 'tech';
-  const name = d.sub ? `TECH172 ${d.sub[0] + d.sub.slice(1).toLowerCase()}` : 'TECH172';
+  const name = divisionBrandFromServiceKey(divisionKey);
+  const outlineSub = d.sub === 'INTELLIGENCE' ? 'Intelligence' : d.sub === 'CREATIVE' ? 'Creative' : '';
   const pages = servicesByDivision(divisionKey);
   const others = (Object.keys(DIVISION_META) as DivisionKey[]).filter(k => k !== divisionKey);
 
@@ -36,9 +38,9 @@ export default function DivisionPage({ d, children }: { d: Division; children?: 
       <div className="wrap relative min-w-0">
         <Breadcrumbs items={[[name, d.href]]} />
         <p className="kicker mb-5 sm:mb-6">{d.label}</p>
-        <h1 className="font-display type-display">TECH172{d.sub && <><br /><span className="outline-text">{d.sub}</span></>}</h1>
+        <h1 className="font-display type-display">{BRAND}{outlineSub && <><br /><span className="outline-text">{outlineSub}</span></>}</h1>
         <p className="mb-8 mt-6 max-w-xl text-base leading-relaxed text-mute sm:mb-10 sm:mt-10 sm:text-lg md:text-xl">{d.intro}</p>
-        <Buttons msg={`Hi TECH172, I'd like to know more about ${d.label}.`} />
+        <Buttons msg={`Hi ${BRAND}, I'd like to know more about ${d.label}.`} />
       </div>
     </section>
     <section data-companion={zone} className="wrap py-14 sm:py-20">
@@ -58,7 +60,7 @@ export default function DivisionPage({ d, children }: { d: Division; children?: 
     <section className="wrap border-t border-line py-14 sm:py-20 md:py-24"><Head kicker="How we work" title="From brief to growth" />
       <ol className="grid gap-px bg-line md:grid-cols-4">{steps.map(([t, x], i) => <li key={t} className="bg-coal p-5 sm:p-8"><span className="kicker">Step {i + 1}</span><h3 className="font-display mt-4 text-xl sm:text-2xl">{t}</h3><p className="mt-3 text-sm leading-relaxed text-mute">{x}</p></li>)}</ol></section>
     <section className="wrap border-t border-line py-14 sm:py-20">
-      <Head kicker="The ecosystem" title="Other TECH172 divisions" />
+      <Head kicker="The ecosystem" title={`Other ${BRAND} divisions`} />
       <div className="grid gap-4 md:grid-cols-2">{others.map(k => <Link key={k} href={DIVISION_META[k].href} className="group border border-line p-5 transition hover:border-paper/30 sm:p-8">
         <p className="kicker">{DIVISION_META[k].label}</p>
         <h3 className="font-display mt-3 text-2xl sm:text-3xl">{DIVISION_META[k].name}</h3>
@@ -66,5 +68,5 @@ export default function DivisionPage({ d, children }: { d: Division; children?: 
       </Link>)}</div>
       <p className="mt-8"><Link href="/services/" className="inline-flex min-h-11 items-center text-sm uppercase tracking-[0.16em] text-mute transition hover:text-paper">Open the full service directory</Link></p>
     </section>
-    <ServiceCta message={`Hi TECH172, I'd like to know more about ${d.label}.`} /></>;
+    <ServiceCta message={`Hi ${BRAND}, I'd like to know more about ${d.label}.`} /></>;
 }

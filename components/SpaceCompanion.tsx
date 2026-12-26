@@ -3,6 +3,7 @@ import { useEffect, useRef, useState } from 'react';
 import { usePathname } from 'next/navigation';
 import Creature, { type Pose } from './companion/Creature';
 import { pathBlocked, viewportBounds } from './companion/avoid';
+import { BRAND } from '@/lib/brand';
 import { WA_TEKO_HREF } from '@/lib/data';
 import { contextLine, nextLine } from './companion/dialogue';
 
@@ -218,7 +219,7 @@ export default function SpaceCompanion() {
             href={WA_TEKO_HREF}
             target="_blank"
             rel="noopener noreferrer"
-            aria-label="Chat with TECH172 on WhatsApp with TEKO"
+            aria-label={`Chat with ${BRAND} on WhatsApp with TEKO`}
             className={`teko-hit block cursor-pointer bg-transparent ${facing < 0 ? '-scale-x-100' : ''}`}
           >
             <Creature pose={reduced ? 'idle' : pose} />
