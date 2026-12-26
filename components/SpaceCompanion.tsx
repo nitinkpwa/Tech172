@@ -152,15 +152,17 @@ export default function SpaceCompanion() {
         if (clear) { pos.current.x = clear.x; pos.current.y = clear.y; goal = clear; }
       }
 
+      const isMobile = window.innerWidth < 768;
       if (!flags.current.reduced && now > pauseUntil) {
         const dx = goal.x - pos.current.x;
         const dy = goal.y - pos.current.y;
         if (Math.hypot(dx, dy) < 10) {
-          pauseUntil = now + 900 + Math.random() * 1400;
+          pauseUntil = now + (isMobile ? 1600 : 900) + Math.random() * (isMobile ? 2200 : 1400);
           goal = pickGoal(bounds, pos.current, size);
         } else {
-          const nx = pos.current.x + dx * Math.min(1, 0.0018 * dt * 18);
-          const ny = pos.current.y + dy * Math.min(1, 0.0016 * dt * 18);
+          const speed = isMobile ? 0.00105 : 0.0018;
+          const nx = pos.current.x + dx * Math.min(1, speed * dt * 18);
+          const ny = pos.current.y + dy * Math.min(1, (speed * 0.9) * dt * 18);
           if (!blockedAt({ x: nx, y: ny }, size)) {
             pos.current.x = nx;
             pos.current.y = ny;
@@ -172,8 +174,8 @@ export default function SpaceCompanion() {
         }
       }
 
-      const drift = flags.current.reduced ? 0 : Math.sin(now / 900) * 5;
-      const tilt = flags.current.reduced ? 0 : Math.sin(now / 1400) * 3.2;
+      const drift = flags.current.reduced ? 0 : Math.sin(now / (isMobile ? 1400 : 900)) * (isMobile ? 2.5 : 5);
+      const tilt = flags.current.reduced ? 0 : Math.sin(now / (isMobile ? 2000 : 1400)) * (isMobile ? 1.4 : 3.2);
       node.style.transform = `translate3d(${pos.current.x}px, ${pos.current.y + drift}px, 0) rotate(${tilt}deg)`;
       frame = requestAnimationFrame(tick);
     };
@@ -225,7 +227,7 @@ export default function SpaceCompanion() {
             type="button"
             onClick={() => { sessionStorage.setItem('tech172-companion', 'hidden'); setHidden(true); setNote(null); }}
             aria-label="Hide TEKO"
-            className="absolute -right-1 top-0 px-1.5 py-0.5 text-xs text-mute hover:text-paper"
+            className="teko-hide"
           >
             ×
           </button>
@@ -277,14 +279,15 @@ function roamBounds(size: Size): Bounds {
   const viewH = window.innerHeight;
   const bodyW = size.w - size.ox;
   const bodyH = size.h - size.oy;
+  const mobile = viewW < 768;
   const hero = document.querySelector<HTMLElement>('[data-companion="home"]');
   const heroBox = hero?.getBoundingClientRect();
   const heroVisible = Boolean(heroBox && heroBox.bottom > 160 && heroBox.top < viewH * 0.72);
   if (heroVisible && heroBox) {
-    const minX = Math.max(12 + size.ox, viewW * (viewW < 768 ? 0.42 : 0.52));
-    const maxX = Math.max(minX, viewW - bodyW - 18);
-    const minY = Math.max(88 + size.oy, heroBox.top + 92 + size.oy);
-    const maxY = Math.min(viewH - bodyH - 96, heroBox.bottom - bodyH - 28);
+    const minX = Math.max(12 + size.ox, viewW * (mobile ? 0.58 : 0.52));
+    const maxX = Math.max(minX, viewW - bodyW - (mobile ? 12 : 18));
+    const minY = Math.max((mobile ? 96 : 88) + size.oy, heroBox.top + (mobile ? 72 : 92) + size.oy);
+    const maxY = Math.min(viewH - bodyH - (mobile ? 112 : 96), heroBox.bottom - bodyH - 28);
     return { minX, maxX, minY, maxY: Math.max(minY, maxY) };
   }
   return viewportBounds(bodyW, bodyH, size.ox, size.oy);

@@ -17,8 +17,8 @@ export function ServiceList({ items }: { items: string[] }) {
 }
 export function ServiceTabs() {
   const [a, setA] = useState(0);
-  return <div><div className="mb-10 flex flex-wrap gap-2" role="tablist">{DIVISIONS.map((d, i) =>
-    <button key={d.key} role="tab" aria-selected={i === a} data-service={d.label} onClick={() => setA(i)} className={`border px-4 py-2 text-[0.68rem] uppercase tracking-[0.14em] transition ${i === a ? 'border-acid bg-acid text-ink' : 'border-line text-mute hover:text-paper'}`}>{d.label}</button>)}</div>
+  return <div><div className="mb-8 flex flex-wrap gap-2 sm:mb-10" role="tablist">{DIVISIONS.map((d, i) =>
+    <button key={d.key} role="tab" aria-selected={i === a} data-service={d.label} onClick={() => setA(i)} className={`min-h-11 border px-3 py-2 text-[0.62rem] uppercase tracking-[0.12em] transition sm:px-4 sm:text-[0.68rem] sm:tracking-[0.14em] ${i === a ? 'border-acid bg-acid text-ink' : 'border-line text-mute hover:text-paper'}`}>{d.label}</button>)}</div>
     <AnimatePresence mode="wait"><motion.div key={a} initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0 }}><ServiceList items={DIVISIONS[a].services} /></motion.div></AnimatePresence></div>;
 }
 const spans = ['md:col-span-4', 'md:col-span-2', 'md:col-span-2', 'md:col-span-4', 'md:col-span-3', 'md:col-span-3'];

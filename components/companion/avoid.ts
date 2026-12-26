@@ -42,12 +42,13 @@ export function pathBlocked(rect: { x: number; y: number; w: number; h: number }
 }
 
 export function viewportBounds(bodyW: number, bodyH: number, ox = 0, oy = 0) {
-  const minX = 10 + ox;
-  const minY = 78 + oy;
+  const mobile = window.innerWidth < 768;
+  const minX = (mobile ? Math.max(window.innerWidth * 0.55, 10) : 10) + ox;
+  const minY = (mobile ? 88 : 78) + oy;
   return {
     minX,
-    maxX: Math.max(minX, window.innerWidth - bodyW - 10),
+    maxX: Math.max(minX, window.innerWidth - bodyW - (mobile ? 10 : 10)),
     minY,
-    maxY: Math.max(minY, window.innerHeight - bodyH - 86),
+    maxY: Math.max(minY, window.innerHeight - bodyH - (mobile ? 118 : 86)),
   };
 }

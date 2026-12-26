@@ -18,27 +18,27 @@ const groups = [
 export default function ServicesDirectory() {
   return <>
     <JsonLd data={[pageLd('TECH172 Services', '/services/', 'A directory of TECH172 technology, intelligence and creative services.'), crumbs(['Services', '/services/'])]} />
-    <section className="relative overflow-hidden pb-16 pt-36">
+    <section className="relative overflow-hidden pb-12 pt-28 sm:pb-16 sm:pt-36">
       <div className="grid-bg absolute inset-0" />
-      <div className="wrap relative">
+      <div className="wrap relative min-w-0">
         <Breadcrumbs items={[['Services', '/services/']]} />
-        <p className="kicker mb-6">Service directory</p>
+        <p className="kicker mb-5 sm:mb-6">Service directory</p>
         <h1 className="font-display type-display">EVERY SERVICE,<br /><span className="outline-text">ONE STUDIO.</span></h1>
-        <p className="mt-10 max-w-2xl text-lg leading-relaxed text-mute">TECH172 is organised as three divisions. Use this directory to open a dedicated page for the work you need, or start from a division overview.</p>
+        <p className="mt-6 max-w-2xl text-base leading-relaxed text-mute sm:mt-10 sm:text-lg">TECH172 is organised as three divisions. Use this directory to open a dedicated page for the work you need, or start from a division overview.</p>
       </div>
     </section>
     {groups.map(group => {
       const div = DIVISION_META[group.key];
-      return <section key={group.key} className="wrap border-t border-line py-20">
-        <div className="mb-10 flex flex-wrap items-end justify-between gap-6">
+      return <section key={group.key} className="wrap border-t border-line py-14 sm:py-20">
+        <div className="mb-8 flex flex-col gap-4 sm:mb-10 sm:flex-row sm:flex-wrap sm:items-end sm:justify-between sm:gap-6">
           <Head kicker={div.label} title={div.name} />
-          <Link href={div.href} className="btn btn-ghost mb-12">Division overview <ArrowUpRight size={16} /></Link>
+          <Link href={div.href} className="btn btn-ghost w-full sm:mb-12 sm:w-auto">Division overview <ArrowUpRight size={16} /></Link>
         </div>
-        <p className="mb-10 max-w-2xl text-mute">{group.intro}</p>
-        <div className="grid gap-4 md:grid-cols-2">{group.services.map(s => <Link key={s.path} href={s.path} data-service={s.name} className="group border border-line p-6 transition hover:border-paper/30">
-          <h2 className="font-display text-2xl md:text-3xl">{s.navLabel}</h2>
+        <p className="mb-8 max-w-2xl text-sm leading-relaxed text-mute sm:mb-10 sm:text-base">{group.intro}</p>
+        <div className="grid gap-4 md:grid-cols-2">{group.services.map(s => <Link key={s.path} href={s.path} data-service={s.name} className="group border border-line p-5 transition hover:border-paper/30 sm:p-6">
+          <h2 className="font-display text-xl sm:text-2xl md:text-3xl">{s.navLabel}</h2>
           <p className="mt-3 text-sm leading-relaxed text-mute">{s.intro}</p>
-          <span className="mt-5 inline-flex items-center gap-2 text-xs uppercase tracking-[0.16em] text-mute transition group-hover:text-paper">Open service <ArrowUpRight size={14} /></span>
+          <span className="mt-5 inline-flex min-h-11 items-center gap-2 text-xs uppercase tracking-[0.16em] text-mute transition group-hover:text-paper">Open service <ArrowUpRight size={14} /></span>
         </Link>)}</div>
       </section>;
     })}

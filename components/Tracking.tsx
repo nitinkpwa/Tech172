@@ -33,8 +33,12 @@ export default function Tracking() {
       <Script id="tracking-init" strategy="afterInteractive" onReady={flush}>{boot}</Script>
       {GA4_ID && <Script id="gtag-lib" src={`https://www.googletagmanager.com/gtag/js?id=${GA4_ID}`} strategy="afterInteractive" />}
     </>}
-    {consent === null && <div role="dialog" aria-label="Cookie preferences" data-companion-avoid className="fixed bottom-4 left-4 right-24 z-[60] border border-line bg-coal p-5 text-sm text-mute shadow-2xl md:right-auto md:max-w-sm">
+    {consent === null && <div role="dialog" aria-label="Cookie preferences" data-companion-avoid className="cookie-sheet text-sm text-mute">
       <p>We use Google Analytics and Meta Pixel to understand visits and measure our ads. Allow them? See our <Link href="/privacy/" className="text-paper underline">privacy notice</Link>.</p>
-      <div className="mt-4 flex gap-3"><button onClick={() => choose('granted')} className="btn btn-acid !px-4 !py-2">Accept</button><button onClick={() => choose('denied')} className="btn btn-ghost !px-4 !py-2">Decline</button></div></div>}
+      <div className="mt-4 flex flex-wrap gap-3">
+        <button type="button" onClick={() => choose('granted')} className="btn btn-acid min-h-11 flex-1 !px-4 sm:flex-none">Accept</button>
+        <button type="button" onClick={() => choose('denied')} className="btn btn-ghost min-h-11 flex-1 !px-4 sm:flex-none">Decline</button>
+      </div>
+    </div>}
   </>;
 }

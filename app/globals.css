@@ -17,6 +17,10 @@ body {
   line-height: 1.7;
   -webkit-font-smoothing: antialiased;
   text-rendering: optimizeLegibility;
+  overflow-x: clip;
+}
+body.nav-open {
+  overflow: hidden;
 }
 .font-display {
   font-family: var(--font-display), "Iowan Old Style", Georgia, serif;
@@ -32,39 +36,52 @@ body {
   color: #a5a5a5;
 }
 .type-hero {
-  font-size: clamp(3rem, 11.5vw, 9.25rem);
-  line-height: 0.92;
+  font-size: clamp(2.35rem, 11.5vw, 9.25rem);
+  line-height: 0.94;
   letter-spacing: -0.03em;
+  overflow-wrap: anywhere;
 }
 .type-display {
-  font-size: clamp(2.2rem, 9.2vw, 8rem);
-  line-height: 0.96;
-  letter-spacing: -0.03em;
-}
-.type-section {
-  font-size: clamp(2.15rem, 4.4vw, 3.65rem);
-  line-height: 1.08;
-  letter-spacing: -0.025em;
-}
-.type-universe {
-  font-size: clamp(1.4rem, 6.5vw, 4.6rem);
+  font-size: clamp(1.85rem, 8.2vw, 8rem);
   line-height: 1.02;
   letter-spacing: -0.03em;
+  overflow-wrap: anywhere;
+}
+.type-section {
+  font-size: clamp(1.7rem, 4.4vw, 3.65rem);
+  line-height: 1.12;
+  letter-spacing: -0.025em;
+  overflow-wrap: anywhere;
+}
+.type-universe {
+  font-size: clamp(1.35rem, 6.5vw, 4.6rem);
+  line-height: 1.06;
+  letter-spacing: -0.03em;
+  overflow-wrap: anywhere;
 }
 .wrap {
   max-width: 1400px;
   margin: 0 auto;
-  padding: 0 1.5rem;
+  padding: 0 max(1rem, env(safe-area-inset-left)) 0 max(1rem, env(safe-area-inset-right));
+}
+@media (min-width: 480px) {
+  .wrap {
+    padding-left: 1.5rem;
+    padding-right: 1.5rem;
+  }
 }
 @media (min-width: 768px) {
   .wrap {
-    padding: 0 2.5rem;
+    padding-left: 2.5rem;
+    padding-right: 2.5rem;
   }
 }
 .btn {
   display: inline-flex;
   align-items: center;
+  justify-content: center;
   gap: 0.55rem;
+  min-height: 2.75rem;
   padding: 0.95rem 1.3rem;
   font-weight: 500;
   font-size: 0.74rem;
@@ -104,13 +121,24 @@ body {
   color: transparent;
   -webkit-text-stroke: 1px rgba(245, 243, 239, 0.38);
 }
+@media (max-width: 479px) {
+  .outline-text {
+    color: rgba(245, 243, 239, 0.72);
+    -webkit-text-stroke: 0;
+  }
+}
 .type-hero-lines {
-  font-size: clamp(2.15rem, 10.2vw, 6.75rem);
-  line-height: 0.96;
+  font-size: clamp(1.85rem, 9.4vw, 6.75rem);
+  line-height: 0.98;
   letter-spacing: -0.03em;
 }
 .type-hero-lines > span {
   white-space: nowrap;
+}
+@media (max-width: 359px) {
+  .type-hero-lines > span {
+    white-space: normal;
+  }
 }
 .hero-sky {
   position: absolute;
@@ -317,6 +345,11 @@ select option {
 summary::-webkit-details-marker {
   display: none;
 }
+@media (min-width: 768px) {
+  .footer-acc > ul {
+    display: block !important;
+  }
+}
 :focus-visible {
   outline: 2px solid #f5f3ef;
   outline-offset: 3px;
@@ -351,14 +384,16 @@ summary::-webkit-details-marker {
 
 .wa-fab {
   position: fixed;
-  right: 1.15rem;
-  bottom: calc(1.15rem + env(safe-area-inset-bottom));
+  right: max(0.9rem, env(safe-area-inset-right));
+  bottom: calc(1rem + env(safe-area-inset-bottom));
   z-index: 50;
   display: grid;
   place-items: center;
-  width: 3.5rem;
-  height: 3.5rem;
-  padding: 0.78rem;
+  width: 3.25rem;
+  height: 3.25rem;
+  min-width: 48px;
+  min-height: 48px;
+  padding: 0.72rem;
   border-radius: 999px;
   background: #25D366;
   color: #fff;
@@ -370,10 +405,48 @@ summary::-webkit-details-marker {
   box-shadow: 0 0 0 8px rgba(37, 211, 102, 0.16), 0 14px 32px rgba(37, 211, 102, 0.28);
   outline: none;
 }
-.wa-fab-icon { display: block; width: 1.7rem; height: 1.7rem; }
-@media (max-width: 767px) {
-  .wa-fab { width: 3.25rem; height: 3.25rem; right: 0.9rem; padding: 0.72rem; }
-  .wa-fab-icon { width: 1.58rem; height: 1.58rem; }
+.wa-fab-icon { display: block; width: 1.55rem; height: 1.55rem; }
+@media (min-width: 768px) {
+  .wa-fab {
+    right: max(1.15rem, env(safe-area-inset-right));
+    bottom: calc(1.15rem + env(safe-area-inset-bottom));
+    width: 3.5rem;
+    height: 3.5rem;
+    padding: 0.78rem;
+  }
+  .wa-fab-icon { width: 1.7rem; height: 1.7rem; }
+}
+.cookie-sheet {
+  position: fixed;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  z-index: 60;
+  border-top: 1px solid rgba(255, 255, 255, 0.1);
+  background: rgba(9, 9, 9, 0.97);
+  padding: 1rem 1rem calc(1rem + env(safe-area-inset-bottom));
+  padding-left: max(1rem, env(safe-area-inset-left));
+  padding-right: max(4.75rem, calc(env(safe-area-inset-right) + 4.5rem));
+  box-shadow: 0 -16px 40px rgba(0, 0, 0, 0.45);
+  backdrop-filter: blur(14px);
+}
+@media (min-width: 480px) {
+  .cookie-sheet {
+    left: max(0.75rem, env(safe-area-inset-left));
+    right: max(4.5rem, calc(env(safe-area-inset-right) + 4.25rem));
+    bottom: calc(0.75rem + env(safe-area-inset-bottom));
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    padding: 1rem 1.1rem;
+    box-shadow: 0 16px 40px rgba(0, 0, 0, 0.45);
+  }
+}
+@media (min-width: 768px) {
+  .cookie-sheet {
+    left: 1rem;
+    right: auto;
+    bottom: calc(1rem + env(safe-area-inset-bottom));
+    max-width: 22rem;
+  }
 }
 .teko-hit {
   cursor: pointer;
@@ -413,21 +486,47 @@ summary::-webkit-details-marker {
 }
 .teko-bubble-close {
   position: absolute;
-  top: 0.2rem;
-  right: 0.3rem;
+  top: 0;
+  right: 0;
+  display: grid;
+  place-items: center;
+  width: 2.25rem;
+  height: 2.25rem;
   color: #a5a5a5;
-  font-size: 0.85rem;
+  font-size: 1rem;
   line-height: 1;
 }
 .teko-bubble-close:hover { color: #f5f3ef; }
 .teko-bubble-mobile {
   position: fixed;
-  top: calc(4.7rem + env(safe-area-inset-top));
-  right: 0.8rem;
+  top: calc(4.5rem + env(safe-area-inset-top));
+  right: max(0.75rem, env(safe-area-inset-right));
   left: auto;
   bottom: auto;
   z-index: 45;
-  max-width: min(16rem, calc(100vw - 1.6rem));
+  max-width: min(15rem, calc(100vw - 5.5rem));
+}
+.teko-hide {
+  position: absolute;
+  right: -0.35rem;
+  top: -0.35rem;
+  display: grid;
+  place-items: center;
+  width: 1.75rem;
+  height: 1.75rem;
+  border-radius: 999px;
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  background: rgba(8, 9, 12, 0.85);
+  color: #a5a5a5;
+  font-size: 0.85rem;
+  line-height: 1;
+}
+.teko-hide:hover { color: #f5f3ef; }
+@media (max-width: 767px) {
+  .sc-creature {
+    height: 4.4rem !important;
+    width: 3.25rem !important;
+  }
 }
 
 .sc-leg, .sc-arm, .sc-body, .sc-head, .sc-gaze, .sc-mouth, .sc-antenna, .sc-pack { transform-box: fill-box; }
